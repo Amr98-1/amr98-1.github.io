@@ -8,11 +8,6 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const yr=document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 
-  // ---- WhatsApp links with a ready message ----
-  const WA = '201069205811';
-  const WA_MSG = 'السلام عليكم، أريد الاشتراك في تطبيق 6 Levels والحصول على مفتاح التفعيل.';
-  document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(WA_MSG)}`; });
-
   // ---- install guides (Android + iPhone) ----
   // A real screen recording at assets/install-<kind>.mp4 is shown instead of the animation when present.
   const modal = document.getElementById('howModal');
