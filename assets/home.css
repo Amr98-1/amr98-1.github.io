@@ -152,6 +152,17 @@ img{display:block;max-width:100%}
 .wa-float{position:fixed;bottom:20px;left:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.8);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
 
+/* buying & payment methods (coming soon) */
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pay .d{position:relative;padding:34px 22px 28px}
+.pay .d .gem{width:70px;height:70px}
+.pay .d h3{font-size:19px}
+.pay .d .badge{color:var(--e1);background:#FF7A1A1f;border:1px solid #FF7A1A44}
+.pay-now{text-align:center;color:var(--t2);font-size:16px;margin-top:28px}
+.pay-now a{color:#3FD07F;font-weight:700}
+@media(max-width:900px){.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pay{grid-template-columns:minmax(0,1fr)}}
+
 /* ===== motion ===== */
 .ani-up{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}

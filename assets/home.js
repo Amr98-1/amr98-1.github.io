@@ -17,8 +17,8 @@
   });
 
   // scroll reveal
-  $('.sh,.co,.feat,.hw,.d,.faq details').forEach(el => el.classList.add('rv'));
-  $('.feats,.how,.dl,.callouts,.faq').forEach(g => [...g.children].forEach((c, i) => c.style.transitionDelay = (i * .08) + 's'));
+  $('.sh,.co,.feat,.hw,.d,.faq details,.pay-now').forEach(el => el.classList.add('rv'));
+  $('.feats,.how,.dl,.pay,.callouts,.faq').forEach(g => [...g.children].forEach((c, i) => c.style.transitionDelay = (i * .08) + 's'));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const t = e.target; t.classList.add('on');
