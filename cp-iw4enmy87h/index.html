@@ -300,6 +300,12 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
         <p class="muted" style="margin:4px 0 12px;font-size:13px">يُحظر الجهاز والحساب تلقائيًا بعد ١٢ كودًا خاطئًا. «فك الحظر» يعيد له التطبيق فورًا ويصفّر محاولاته.</p>
         <div class="tbl" style="border:0"><table id="banTable"></table></div>
       </div>
+      <div class="bancard" id="secCard">
+        <div class="banhead"><b style="color:var(--warn,#f0b429)">🛡️ تنبيهات الحماية</b><span class="muted" id="secCount"></span></div>
+        <p class="muted" style="margin:4px 0 12px;font-size:13px" id="secHelp"></p>
+        <div class="tbl" style="border:0"><table id="secKeys"></table></div>
+        <div class="tbl" style="border:0;margin-top:8px"><table id="secPhones"></table></div>
+      </div>
       <div class="ccountries" id="ucountries"></div>
       <div class="toolbar"><input id="uq" placeholder="🔍 بحث بالاسم أو البريد أو الهاتف أو المفتاح أو الدولة"></div>
       <div class="tbl"><table id="utable"></table></div>
@@ -623,7 +629,22 @@ function renderCountries(){ const el=$('#ucountries'); if(!el) return; const c={
   el.innerHTML=list.length?list.map(([cc,n])=>`<span class="cchip" onclick="$('#uq').value='${cc}';renderUsers()">${flagImg(cc,18)} ${esc(countryName(cc))} <b>${num(n)}</b></span>`).join(''):'<span class="muted">ستظهر الدول بعد أن يفتح المستخدمون التطبيق</span>'; }
 async function loadUsers(){
   const {data,error}=await db.rpc('admin_users'); if(error) return toast(error.message);
-  USERS=data; renderUsers(); loadBans();
+  USERS=data; renderUsers(); loadBans(); loadSecurity();
+}
+// Suspicious keys (several countries / IPs / accounts in 3 days) and phones that hit
+// the daily limit of new sentences or asked for too many at once (admin_security_alerts).
+async function loadSecurity(){
+  const {data,error}=await db.rpc('admin_security_alerts'); if(error) return;
+  const keys=data?.keys||[], phones=data?.phones||[];
+  $('#secHelp').textContent=`الحد اليومي للجمل الجديدة لكل هاتف: ${num(data?.daily_cap||0)} جملة. المفتاح المشبوه: استُخدم من دولتين أو أكثر، أو من ٥ عناوين IP أو أكثر، أو من أكثر من حساب خلال ٣ أيام.`;
+  $('#secCount').textContent=(keys.length||phones.length)?`${num(keys.length+phones.length)} تنبيه`:'لا توجد تنبيهات ✅';
+  $('#secKeys').innerHTML=keys.length?`<thead><tr><th>المفتاح</th><th>الهاتف</th><th>الحالة</th><th>عناوين IP</th><th>الدول</th><th>الحسابات</th><th>آخر استخدام</th></tr></thead><tbody>`+
+    keys.map(k=>`<tr><td class="code en">${esc(k.code)}</td><td class="muted">${esc(k.device_name)||'—'}</td><td>${esc(k.status)}</td>
+      <td>${num(k.ips)}</td><td>${(k.country_list||[]).map(c=>flagCell(c)).join(' ')||'—'}</td><td>${num(k.accounts)}</td><td>${fmtDate(k.last_at)}</td></tr>`).join('')+'</tbody>':'';
+  const kind={daily_cap:'تجاوز الحد اليومي',big_range:'طلب جملًا كثيرة دفعة واحدة'};
+  $('#secPhones').innerHTML=phones.length?`<thead><tr><th>الهاتف</th><th>المفتاح</th><th>السبب</th><th>عدد المرات</th><th>آخر مرة</th></tr></thead><tbody>`+
+    phones.map(p=>`<tr><td class="muted">${esc(p.device_name)||'—'}</td><td class="code en">${esc(p.code)||'—'}</td><td>${kind[p.kind]||esc(p.kind)}</td>
+      <td>${num(p.times)}</td><td>${fmtDate(p.last_at)}</td></tr>`).join('')+'</tbody>':'';
 }
 let BANS=[];
 async function loadBans(){
