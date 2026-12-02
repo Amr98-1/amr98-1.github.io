@@ -1,6 +1,6 @@
 {
-  "name": "لوحة تحكم Fluent",
-  "short_name": "Fluent Admin",
+  "name": "لوحة تحكم 6 Levels",
+  "short_name": "6 Levels Admin",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0c">
-<title>لوحة تحكم Fluent</title>
+<title>لوحة تحكم 6 Levels</title>
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="manifest" href="manifest.json">
-<meta name="application-name" content="لوحة تحكم Fluent">
-<meta name="apple-mobile-web-app-title" content="Fluent Admin">
+<meta name="application-name" content="لوحة تحكم 6 Levels">
+<meta name="apple-mobile-web-app-title" content="6 Levels Admin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
@@ -144,8 +144,8 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
 <!-- ================= sign in (email code) ================= -->
 <div class="auth" id="vLogin" hidden>
   <div class="auth-box">
-    <div class="orb">F</div>
-    <h1>لوحة تحكم Fluent</h1>
+    <div class="orb">6</div>
+    <h1>لوحة تحكم 6 Levels</h1>
     <p>سجّل الدخول ببريد المشرف، وسيصلك رمز من 6 أرقام.</p>
     <input id="lemail" class="en" type="email" placeholder="admin@email.com" autocomplete="email">
     <div id="lcodebox" hidden><input id="lcode" class="en" inputmode="numeric" placeholder="000000" maxlength="6" autocomplete="one-time-code"></div>
@@ -176,7 +176,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
   <div class="auth-box">
     <div class="orb">🔐</div>
     <h1>رمز التحقق</h1>
-    <p>افتح تطبيق Google Authenticator على هاتفك، واكتب الرمز الظاهر لـ Fluent.</p>
+    <p>افتح تطبيق Google Authenticator على هاتفك، واكتب الرمز الظاهر لـ 6 Levels.</p>
     <input id="mcode" class="en" inputmode="numeric" placeholder="000000" maxlength="6" autocomplete="one-time-code">
     <button class="btn full" style="margin-top:10px" id="mbtn">دخول</button>
     <button class="btn ghost full" style="margin-top:8px" onclick="logout()">تسجيل الخروج</button>
@@ -186,7 +186,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
 <!-- ================= not an admin yet ================= -->
 <div class="auth" id="vNotAdmin" hidden>
   <div class="auth-box">
-    <div class="orb">F</div>
+    <div class="orb">6</div>
     <h1>حسابك جاهز</h1>
     <p>بقيت خطوة واحدة: نفّذ هذا السطر في محرر SQL في سوبابيس، ثم حدّث الصفحة.</p>
     <p class="en secret" id="nasql"></p>
@@ -197,7 +197,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
 <!-- ================= the panel ================= -->
 <div class="shell" id="vApp" hidden>
   <aside>
-    <div class="brand"><div class="orb">F</div><div><b>Fluent</b><small>لوحة التحكم</small></div></div>
+    <div class="brand"><div class="orb">6</div><div><b>6 Levels</b><small>لوحة التحكم</small></div></div>
     <nav class="nav">
       <button data-tab="dash" class="on"><i>📊</i>نظرة عامة</button>
       <button data-tab="keys"><i>🔑</i>المفاتيح</button>
@@ -213,7 +213,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
   </aside>
 
   <main>
-    <div class="mobile-top"><div class="orb">F</div><b>Fluent</b><button class="btn ghost sm" onclick="logout()">خروج</button></div>
+    <div class="mobile-top"><div class="orb">6</div><b>6 Levels</b><button class="btn ghost sm" onclick="logout()">خروج</button></div>
 
     <!-- ---------- dashboard ---------- -->
     <section id="dash">
@@ -428,7 +428,7 @@ let MFA_FACTOR=null;
 async function startEnroll(f){
   // remove half-finished setups, then create a fresh one
   for(const x of (f?.all||[]).filter(x=>x.status!=='verified')) await db.auth.mfa.unenroll({factorId:x.id});
-  const {data,error}=await db.auth.mfa.enroll({factorType:'totp', friendlyName:'Fluent admin', issuer:'Fluent'});
+  const {data,error}=await db.auth.mfa.enroll({factorType:'totp', friendlyName:'6 Levels admin', issuer:'6 Levels'});
   if(error){ toast(error.message); view('vLogin'); return; }
   MFA_FACTOR=data.id;
   $('#eqr').src=data.totp.qr_code;
@@ -777,7 +777,7 @@ $('#sbackup').onclick=async()=>{
     const blob=new Blob([JSON.stringify(backup,null,1)],{type:'application/json'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download=`fluent-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.download=`6levels-backup-${new Date().toISOString().slice(0,10)}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     log.textContent=`تم: ${backup.license_keys.length} مفتاح، ${backup.profiles.length} مستخدم، ${backup.progress.length} سجل تقدم.`;
     toast('حُفظت النسخة الاحتياطية');
@@ -803,7 +803,7 @@ async function loadAdmins(){
   $('#aaddrow').hidden=!iAmOwner;
   $('#backupCard').hidden=!iAmOwner; // backups are for the owner only
   $('#ahint').textContent=iAmOwner
-    ?'لإضافة مشرف: يُنشئ حسابًا ببريده في تطبيق Fluent (أو نسخة المتصفح) مرة واحدة، ثم تكتب بريده هنا وتضغط «إضافة». بعدها يفتح رابط اللوحة ويدخل ببريده ويفعّل Google Authenticator على هاتفه. أي بريد آخر لا يصله رمز الدخول إلى اللوحة.'
+    ?'لإضافة مشرف: يُنشئ حسابًا ببريده في تطبيق 6 Levels (أو نسخة المتصفح) مرة واحدة، ثم تكتب بريده هنا وتضغط «إضافة». بعدها يفتح رابط اللوحة ويدخل ببريده ويفعّل Google Authenticator على هاتفه. أي بريد آخر لا يصله رمز الدخول إلى اللوحة.'
     :'المالك وحده يستطيع إضافة المشرفين أو إزالتهم.';
   $('#alist').innerHTML=data.map(a=>`<div class="row" style="justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)">
     <div><span class="en">${esc(a.email)}</span>${a.is_owner?' <span class="pill p-active">👑 المالك</span>':''}${a.id===me?' <span class="dim">(أنت)</span>':''}<br>
@@ -815,7 +815,7 @@ async function setAdmin(email,on){
   if(!on&&!confirm(`إزالة صلاحية المشرف من ${email}؟`)) return;
   const {data,error}=await db.rpc('admin_set_admin',{p_email:email,p_on:on});
   if(error) return toast(error.message);
-  toast({ok:on?'أُضيف المشرف ✅':'أُزيلت الصلاحية',not_found:'لا يوجد حساب بهذا البريد: اطلب منه إنشاء حساب في تطبيق Fluent أولًا ثم أضفه',self:'لا يمكنك إزالة نفسك',not_owner:'المالك وحده يستطيع ذلك'}[data]);
+  toast({ok:on?'أُضيف المشرف ✅':'أُزيلت الصلاحية',not_found:'لا يوجد حساب بهذا البريد: اطلب منه إنشاء حساب في تطبيق 6 Levels أولًا ثم أضفه',self:'لا يمكنك إزالة نفسك',not_owner:'المالك وحده يستطيع ذلك'}[data]);
   if(data==='ok'){ $('#aemail').value=''; loadAdmins(); }
 }
 $('#aadd').onclick=()=>setAdmin($('#aemail').value.trim(),true);
