@@ -38,6 +38,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- auth screens ---------- */
 .auth{min-height:100vh;display:grid;place-items:center;padding:24px}
 .auth-box{width:min(400px,100%);background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:34px 28px;text-align:center}
+.gem{width:38px;height:38px;flex:none;display:block;filter:drop-shadow(0 0 10px rgba(255,122,26,.45))}
+.auth-box .gem{width:72px;height:72px;margin:0 auto 14px}
 .auth-box .orb{width:64px;height:64px;font-size:28px;margin:0 auto 18px}
 .auth-box h1{font-size:22px;margin:0 0 6px}
 .auth-box p{color:var(--t2);margin:0 0 20px;line-height:1.8}
@@ -144,8 +146,8 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
 <!-- ================= sign in (email code) ================= -->
 <div class="auth" id="vLogin" hidden>
   <div class="auth-box">
-    <div class="orb">6</div>
-    <h1>لوحة تحكم 6 Levels</h1>
+    <img class="gem" src="logo.svg" alt="6 Levels">
+    <h1>لوحة تحكم <bdi>6 Levels</bdi></h1>
     <p>سجّل الدخول ببريد المشرف، وسيصلك رمز من 6 أرقام.</p>
     <input id="lemail" class="en" type="email" placeholder="admin@email.com" autocomplete="email">
     <div id="lcodebox" hidden><input id="lcode" class="en" inputmode="numeric" placeholder="000000" maxlength="6" autocomplete="one-time-code"></div>
@@ -176,7 +178,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
   <div class="auth-box">
     <div class="orb">🔐</div>
     <h1>رمز التحقق</h1>
-    <p>افتح تطبيق Google Authenticator على هاتفك، واكتب الرمز الظاهر لـ 6 Levels.</p>
+    <p>افتح تطبيق Google Authenticator على هاتفك، واكتب الرمز الظاهر لـ <bdi>6 Levels</bdi>.</p>
     <input id="mcode" class="en" inputmode="numeric" placeholder="000000" maxlength="6" autocomplete="one-time-code">
     <button class="btn full" style="margin-top:10px" id="mbtn">دخول</button>
     <button class="btn ghost full" style="margin-top:8px" onclick="logout()">تسجيل الخروج</button>
@@ -186,7 +188,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
 <!-- ================= not an admin yet ================= -->
 <div class="auth" id="vNotAdmin" hidden>
   <div class="auth-box">
-    <div class="orb">6</div>
+    <img class="gem" src="logo.svg" alt="6 Levels">
     <h1>حسابك جاهز</h1>
     <p>بقيت خطوة واحدة: نفّذ هذا السطر في محرر SQL في سوبابيس، ثم حدّث الصفحة.</p>
     <p class="en secret" id="nasql"></p>
@@ -197,7 +199,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
 <!-- ================= the panel ================= -->
 <div class="shell" id="vApp" hidden>
   <aside>
-    <div class="brand"><div class="orb">6</div><div><b>6 Levels</b><small>لوحة التحكم</small></div></div>
+    <div class="brand"><img class="gem" src="logo.svg" alt="6 Levels"><div><b><bdi>6 Levels</bdi></b><small>لوحة التحكم</small></div></div>
     <nav class="nav">
       <button data-tab="dash" class="on"><i>📊</i>نظرة عامة</button>
       <button data-tab="keys"><i>🔑</i>المفاتيح</button>
@@ -213,7 +215,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
   </aside>
 
   <main>
-    <div class="mobile-top"><div class="orb">6</div><b>6 Levels</b><button class="btn ghost sm" onclick="logout()">خروج</button></div>
+    <div class="mobile-top"><img class="gem" src="logo.svg" alt="6 Levels"><b><bdi>6 Levels</bdi></b><button class="btn ghost sm" onclick="logout()">خروج</button></div>
 
     <!-- ---------- dashboard ---------- -->
     <section id="dash">
@@ -803,7 +805,7 @@ async function loadAdmins(){
   $('#aaddrow').hidden=!iAmOwner;
   $('#backupCard').hidden=!iAmOwner; // backups are for the owner only
   $('#ahint').textContent=iAmOwner
-    ?'لإضافة مشرف: يُنشئ حسابًا ببريده في تطبيق 6 Levels (أو نسخة المتصفح) مرة واحدة، ثم تكتب بريده هنا وتضغط «إضافة». بعدها يفتح رابط اللوحة ويدخل ببريده ويفعّل Google Authenticator على هاتفه. أي بريد آخر لا يصله رمز الدخول إلى اللوحة.'
+    ?'لإضافة مشرف: يُنشئ حسابًا ببريده في تطبيق ⁦6 Levels⁩ (أو نسخة المتصفح) مرة واحدة، ثم تكتب بريده هنا وتضغط «إضافة». بعدها يفتح رابط اللوحة ويدخل ببريده ويفعّل Google Authenticator على هاتفه. أي بريد آخر لا يصله رمز الدخول إلى اللوحة.'
     :'المالك وحده يستطيع إضافة المشرفين أو إزالتهم.';
   $('#alist').innerHTML=data.map(a=>`<div class="row" style="justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)">
     <div><span class="en">${esc(a.email)}</span>${a.is_owner?' <span class="pill p-active">👑 المالك</span>':''}${a.id===me?' <span class="dim">(أنت)</span>':''}<br>
@@ -815,7 +817,7 @@ async function setAdmin(email,on){
   if(!on&&!confirm(`إزالة صلاحية المشرف من ${email}؟`)) return;
   const {data,error}=await db.rpc('admin_set_admin',{p_email:email,p_on:on});
   if(error) return toast(error.message);
-  toast({ok:on?'أُضيف المشرف ✅':'أُزيلت الصلاحية',not_found:'لا يوجد حساب بهذا البريد: اطلب منه إنشاء حساب في تطبيق 6 Levels أولًا ثم أضفه',self:'لا يمكنك إزالة نفسك',not_owner:'المالك وحده يستطيع ذلك'}[data]);
+  toast({ok:on?'أُضيف المشرف ✅':'أُزيلت الصلاحية',not_found:'لا يوجد حساب بهذا البريد: اطلب منه إنشاء حساب في تطبيق ⁦6 Levels⁩ أولًا ثم أضفه',self:'لا يمكنك إزالة نفسك',not_owner:'المالك وحده يستطيع ذلك'}[data]);
   if(data==='ok'){ $('#aemail').value=''; loadAdmins(); }
 }
 $('#aadd').onclick=()=>setAdmin($('#aemail').value.trim(),true);
