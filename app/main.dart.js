@@ -54325,7 +54325,7 @@ b7=b7.b==="ar"?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u
 s.push(A.bO(A.YS(A.K(b7,a3,a3,a3,a3,a3,A.ap(a3,a3,B.a6.au(0.85),a3,a3,a3,a3,a3,a3,a3,a3,13,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),new A.awV(b9),a3),a3,a3))
 s.push(B.aN)
 b7=A.a7("app_version",a3)
-s.push(A.bO(A.K(b7+" 1.0.6 \xb7 7",a3,a3,a3,a3,a3,A.ap(a3,a3,A.u($.x?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
+s.push(A.bO(A.K(b7+" 1.0.6 \xb7 8",a3,a3,a3,a3,a3,A.ap(a3,a3,A.u($.x?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
 return A.hD(s,a3,B.dq,!1)},
 $S:488}
 A.awN.prototype={
@@ -56027,7 +56027,7 @@ q.ry=!0
 s=$.cF().b
 s===$&&A.a()
 r=t.z
-s.pf("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 7 \xb7 web"],t.N,r),r).k0(new A.abT(q))},
+s.pf("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 8 \xb7 web"],t.N,r),r).k0(new A.abT(q))},
 Dz(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$Dz=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cF().b
@@ -56657,7 +56657,7 @@ var $async$Bd=A.q(function(b,c){if(b===1){o.push(c)
 s=p}for(;;)switch(s){case 0:g=B.d.Z(A.aVv(B.OQ.ce(B.cr.ce("6L|"+a)).a),0,16)
 p=4
 s=7
-return A.h(A.jg(A.b([A.aVY(A.dw("https://amr98-1.github.io/v/"+A.k(g)+".mp3",0,null),null),A.aVY(A.dw("https://amr98-1.github.io/v/"+A.k(g)+".json",0,null),null)],t.fB),t.Wd).Gq(B.jx),$async$Bd)
+return A.h(A.jg(A.b([A.aVY(A.dw("https://6levelsapp.com/v/"+A.k(g)+".mp3",0,null),null),A.aVY(A.dw("https://6levelsapp.com/v/"+A.k(g)+".json",0,null),null)],t.fB),t.Wd).Gq(B.jx),$async$Bd)
 case 7:n=c
 if(J.bp(n,0).b!==200||J.bp(n,0).w.length<1000){q=null
 s=1
