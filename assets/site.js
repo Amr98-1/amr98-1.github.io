@@ -44,13 +44,13 @@
         <span>‹</span><span>›</span><span ${tapShare ? 'data-tap' : ''} style="font-size:18px">⬆</span><span>📖</span><span>⧉</span></div>`;
     return [
       { cap: 'افتح الموقع من متصفح Safari، ثم اضغط «افتح التطبيق الآن».', html: `
-          <div class="vbar">🔒 amr98-1.github.io</div>
+          <div class="vbar">🔒 6levelsapp.com</div>
           <div class="vcenter"><img class="vicon" src="${icon}" alt=""><b style="color:#fff">6 Levels</b></div>
           <div style="flex:1"></div>
           <span class="vbtn" data-tap>افتح التطبيق الآن</span>
           ${bottomBar(false)}` },
       { cap: 'اضغط زر المشاركة ⬆ أسفل الشاشة. (إن لم تجده، اضغط زر النقاط ··· ثم «مشاركة»).', html: `
-          <div class="vbar">🔒 amr98-1.github.io/app</div>
+          <div class="vbar">🔒 6levelsapp.com/app</div>
           <div class="vbox" style="text-align:center"><b class="en">6 Levels</b><br>مفتاح التفعيل</div>
           ${bottomBar(true)}` },
       { cap: 'اسحب القائمة إلى الأعلى، واختر «إضافة إلى الشاشة الرئيسية».', html: `
@@ -62,7 +62,7 @@
             <div style="padding:8px 0">طباعة</div></div>` },
       { cap: 'تأكد أن «فتح كتطبيق ويب» مفعّل، ثم اضغط «إضافة».', html: `
           <div style="display:flex;justify-content:space-between;font-size:13px;color:#4a9eff;padding:2px 4px"><span>إلغاء</span><b style="color:#fff">إضافة إلى الشاشة</b><span data-tap>إضافة</span></div>
-          <div class="vbox" style="display:flex;align-items:center;gap:10px"><img src="${icon}" style="width:44px;border-radius:11px" alt=""><div><b class="en">6 Levels</b><br><span class="en" style="font-size:11px;color:#888">amr98-1.github.io</span></div></div>
+          <div class="vbox" style="display:flex;align-items:center;gap:10px"><img src="${icon}" style="width:44px;border-radius:11px" alt=""><div><b class="en">6 Levels</b><br><span class="en" style="font-size:11px;color:#888">6levelsapp.com</span></div></div>
           <div class="vbox vtoggle on">فتح كتطبيق ويب <i></i></div>` },
       { cap: 'ستظهر أيقونة 6 Levels على شاشتك. افتحها، وسجّل الدخول، وأدخل مفتاحك. 🎉', html: `
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:16px 4px;text-align:center;font-size:10px;color:#ddd">
@@ -75,13 +75,13 @@
   function androidScenes() {
     return [
       { cap: 'اضغط زر «تحميل التطبيق» في هذه الصفحة.', html: `
-          <div class="vbar">🔒 amr98-1.github.io</div>
+          <div class="vbar">🔒 6levelsapp.com</div>
           <div class="vcenter"><img class="vicon" src="${icon}" alt=""><b style="color:#fff">6 Levels</b><br>تعلّم الإنجليزية جملةً بعد جملة</div>
           <div style="flex:1"></div>
           <span class="vbtn" data-tap>⬇ تحميل التطبيق</span>
           <span class="vbtn s">▶ طريقة التثبيت</span>` },
       { cap: 'إن ظهرت رسالة تحذير، اضغط «تنزيل على أي حال». الملف آمن وصادر عنّا.', html: `
-          <div class="vbar">🔒 amr98-1.github.io</div>
+          <div class="vbar">🔒 6levelsapp.com</div>
           <div style="flex:1"></div>
           <div class="vbox"><b>قد يكون هذا الملف ضارًّا</b><br>هل تريد الاحتفاظ بالملف <span class="en">6-Levels.apk</span> على أي حال؟
             <div class="vrow" style="margin-top:10px"><span class="vbtn s">إلغاء</span><span class="vbtn g" data-tap>تنزيل على أي حال</span></div></div>` },
