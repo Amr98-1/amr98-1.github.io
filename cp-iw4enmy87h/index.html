@@ -222,6 +222,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
       <button data-tab="keys"><i>🔑</i>المفاتيح</button>
       <button data-tab="users"><i>👥</i>المستخدمون</button>
       <button data-tab="content"><i>📚</i>المحتوى</button>
+      <button data-tab="api"><i>💳</i>الاستهلاك</button>
       <button data-tab="settings"><i>⚙️</i>الإعدادات</button>
     </nav>
     <div class="side-foot">
@@ -349,6 +350,33 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
     </section>
 
     <!-- ---------- settings ---------- -->
+    <!-- ---------- Claude API spend ---------- -->
+    <section id="api" hidden>
+      <div class="page-h"><div><h2>الاستهلاك والأرصدة</h2><p>كل خدمة تُدفع بالاستهلاك لها قسم هنا. ⁦Claude API⁩ (المترجم الفوري): يُحسب كل طلب من عدد التوكنز الحقيقي الذي يرجعه Claude × سعر Haiku 5.5. يتحدّث تلقائيًا كل 10 ثوانٍ.</p></div><button class="btn ghost" onclick="loadApi()">↻ تحديث</button></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px">
+          <div><div style="color:var(--t2);font-size:13px">🤖 ⁦Claude API⁩ — المتبقي من رصيدك</div><div id="apiLeft" style="font-size:44px;font-weight:800;direction:ltr;text-align:right">—</div></div>
+          <div style="color:var(--t2);font-size:13px;line-height:1.9" id="apiOf"></div>
+        </div>
+        <div style="height:12px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:14px"><div id="apiBar" style="height:100%;width:0;background:linear-gradient(90deg,#ffc27a,#ff7a1a);transition:width .6s"></div></div>
+      </div>
+      <div class="kpis" id="apiKpis"></div>
+      <div class="charts">
+        <div class="card"><h3>الاستهلاك اليومي — آخر 30 يومًا ($)</h3><div class="chart-box"><canvas id="chApi"></canvas></div></div>
+        <div class="card"><h3>الإعدادات</h3>
+          <label class="field">رصيدك الآن بالدولار (من Claude Console ← Billing)<input id="apiCredit" type="number" min="0" step="0.01" style="width:130px"></label>
+          <button class="btn sm" id="apiCreditSave" style="margin:6px 0 16px">حفظ الرصيد وبدء العدّ من الآن</button>
+          <label class="field">أقصى تكلفة لكل طالب في الشهر ($)<input id="apiMonth" type="number" min="0" step="0.05" style="width:130px"></label>
+          <div class="dim" id="apiCapHint" style="font-size:12px;margin:4px 0 8px"></div>
+          <button class="btn sm" id="apiMonthSave">حفظ الحد</button>
+        </div>
+      </div>
+      <div class="charts2">
+        <div class="card"><h3>حسب نوع الطلب — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>النوع</th><th>الطلبات</th><th>توكنز داخل</th><th>توكنز خارج</th><th>التكلفة</th></tr></thead><tbody id="apiKinds"></tbody></table></div></div>
+        <div class="card"><h3>أكثر الطلاب استهلاكًا — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>الطالب</th><th>جمل</th><th>اليوم</th><th>30 يومًا</th></tr></thead><tbody id="apiPhones"></tbody></table></div></div>
+      </div>
+    </section>
+
     <section id="settings" hidden>
       <div class="page-h"><div><h2>الإعدادات</h2><p>تصل التغييرات لكل المستخدمين عند فتح التطبيق.</p></div></div>
       <div class="grid2">
@@ -478,7 +506,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset
 function show(tab){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==tab);
-  ({dash:loadDash,keys:loadKeys,users:loadUsers,content:loadContent,settings:loadSettings})[tab]();
+  ({dash:loadDash,keys:loadKeys,users:loadUsers,content:loadContent,api:loadApi,settings:loadSettings})[tab]();
   window.scrollTo({top:0});
 }
 
@@ -825,6 +853,52 @@ $('#sbackup').onclick=async()=>{
     log.textContent=`تم: ${backup.license_keys.length} مفتاح، ${backup.profiles.length} مستخدم، ${backup.progress.length} سجل تقدم.`;
     toast('حُفظت النسخة الاحتياطية');
   }catch(e){ log.textContent='تعذّر التحميل: '+e.message; }
+};
+
+// ================= Claude API spend =================
+// Amounts arrive in nano-dollars (1 $ = 1,000,000,000) so nothing is lost to rounding.
+const usd=(n,d=4)=>'$'+(Number(n||0)/1e9).toFixed(d);
+let apiTimer=null;
+async function loadApi(){
+  clearInterval(apiTimer);
+  apiTimer=setInterval(()=>{ if($('#api').hidden) clearInterval(apiTimer); else loadApi(); },10000);
+  const {data:a,error}=await db.rpc('admin_api_usage'); if(error) return toast(error.message);
+  const credit=Number(a.credit_usd||0)*1e9, spent=Number(a.spent_nano||0), left=credit-spent;
+  $('#apiLeft').textContent=usd(left,4); $('#apiLeft').style.color=left<credit*0.1?'#e5484d':'';
+  $('#apiBar').style.width=(credit>0?Math.max(0,Math.min(100,left/credit*100)):0)+'%';
+  $('#apiOf').innerHTML=`من رصيد <b class="en">${usd(credit,2)}</b> سجّلته في ${a.credit_at?fmtDate(a.credit_at):'—'}<br>نقص منه: <b class="en">${usd(spent,6)}</b> (${credit>0?(spent/credit*100).toFixed(3):0}٪)`;
+  const t=a.today||{}, days=a.days||[];
+  const sent30=days.reduce((s,d)=>s+Number(d.sentences||0),0), nano30=days.reduce((s,d)=>s+Number(d.nano||0),0);
+  const perSentence=sent30?nano30/sent30:0, cap=Number(a.cap_nano||0);
+  const daysLeft=nano30>0?Math.floor(left/(nano30/Math.max(1,days.length))):null;
+  $('#apiKpis').innerHTML=[
+    ['📅','استهلاك اليوم',usd(t.nano,5),num(t.calls)+' طلب · '+num(t.sentences)+' جملة · '+num(t.phones)+' هاتف','hot'],
+    ['🧾','آخر 30 يومًا',usd(nano30,4),num(sent30)+' جملة مترجمة'],
+    ['🔤','متوسط تكلفة الجملة',perSentence?usd(perSentence,6):'—','ترجمة + شرح كامل'],
+    ['🎯','حد الطالب اليومي',usd(cap,4),perSentence?'≈ '+num(Math.floor(cap/perSentence))+' جملة يوميًا':'يظهر عدد الجمل بعد أول استخدام'],
+    ['⏳','يكفي رصيدك',daysLeft==null?'—':num(daysLeft)+' يوم','بمعدل الاستهلاك الحالي'],
+  ].map(([i,k,v,c,h])=>`<div class="card kpi ${h||''}"><div class="ic">${i}</div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${c}</div></div>`).join('');
+  const span=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return d.toISOString().slice(0,10)});
+  const byDay=Object.fromEntries(days.map(d=>[String(d.day).slice(0,10),Number(d.nano)/1e9]));
+  const vals=span.map(d=>byDay[d]||0);
+  if(CH.chApi&&CH.chApi.canvas&&CH.chApi.canvas.isConnected){ CH.chApi.data.datasets[0].data=vals; CH.chApi.update('none'); }
+  else chart('chApi',{type:'bar',data:{labels:span.map(d=>new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})),datasets:[{label:'$',data:vals,backgroundColor:'#ff7a1a',borderRadius:6}]},
+    options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true}}}});
+  const kname={translate:'ترجمة',explain:'شرح الجملة'};
+  $('#apiKinds').innerHTML=(a.kinds||[]).map(k=>`<tr><td>${kname[k.kind]||esc(k.kind)} <small class="dim en">${esc(k.model)}</small></td><td>${num(k.calls)}</td><td>${num(k.in_tok)}</td><td>${num(k.out_tok)}</td><td class="en">${usd(k.nano,5)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد طلبات بعد</td></tr>';
+  $('#apiPhones').innerHTML=(a.phones||[]).map(p=>`<tr><td>${esc(p.who||p.device_id)}</td><td>${num(p.sentences)}</td><td class="en">${usd(p.today,5)}${cap&&Number(p.today)>=cap?' ⛔':''}</td><td class="en">${usd(p.nano,5)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا يوجد استخدام بعد</td></tr>';
+  if(document.activeElement!==$('#apiCredit')) $('#apiCredit').value=Number(a.credit_usd||0);
+  if(document.activeElement!==$('#apiMonth')) $('#apiMonth').value=Number(a.month_usd||0);
+  $('#apiCapHint').textContent=`= ${usd(cap,4)} لكل طالب يوميًا (الشهري ÷ 30). عند الوصول له يظهر للطالب «انتهت ترجمات اليوم» ويتجدّد غدًا.`;
+}
+$('#apiCreditSave').onclick=async()=>{
+  const v=+$('#apiCredit').value; if(!(v>=0)) return toast('اكتب الرصيد بالدولار');
+  if(!confirm(`ضبط الرصيد على $${v} وبدء العدّ من الآن؟`)) return;
+  const {error}=await db.rpc('admin_set_api_credit',{p_usd:v}); toast(error?error.message:'حُفظ الرصيد ✅'); loadApi();
+};
+$('#apiMonthSave').onclick=async()=>{
+  const v=Math.max(0,+$('#apiMonth').value||0);
+  const {error}=await db.from('app_settings').upsert([{key:'translate_month_usd',value:v}]); toast(error?error.message:'حُفظ الحد ✅'); loadApi();
 };
 
 // ================= settings =================
