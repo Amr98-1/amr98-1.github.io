@@ -54307,7 +54307,7 @@ b7=b7.b==="ar"?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u
 s.push(A.bO(A.YQ(A.K(b7,a3,a3,a3,a3,a3,A.ap(a3,a3,B.a6.au(0.85),a3,a3,a3,a3,a3,a3,a3,a3,13,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),new A.awU(b9),a3),a3,a3))
 s.push(B.aN)
 b7=A.a7("app_version",a3)
-s.push(A.bO(A.K(b7+" 1.0.6 \xb7 12",a3,a3,a3,a3,a3,A.ap(a3,a3,A.u($.x?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
+s.push(A.bO(A.K(b7+" 1.0.6 \xb7 0",a3,a3,a3,a3,a3,A.ap(a3,a3,A.u($.x?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
 return A.hD(s,a3,B.dq,!1)},
 $S:488}
 A.awM.prototype={
@@ -55918,7 +55918,7 @@ q.ry=!0
 s=$.cF().b
 s===$&&A.a()
 r=t.z
-s.pe("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 12 \xb7 web"],t.N,r),r).kT(new A.abS(q))},
+s.pe("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 0 \xb7 web"],t.N,r),r).kT(new A.abS(q))},
 Dx(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$Dx=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cF().b
