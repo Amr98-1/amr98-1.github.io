@@ -342,6 +342,9 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
               <select id="squiz"><option value="true">إجباري (يغلق المجموعة التالية)</option><option value="false">اختياري</option></select></label>
             <label class="field">نسبة النجاح %<input id="spass" type="number" min="1" max="100" style="width:110px"></label>
           </div>
+          <div class="row">
+            <label class="field" style="flex:1">رسائل المساعد الذكي Six لكل هاتف يوميًا (60 ≈ 20 دقيقة كلام)<input id="sai" type="number" min="0" max="10000" style="width:110px"></label>
+          </div>
           <button class="btn" id="ssave" style="margin-top:14px">حفظ</button>
         </div>
         <div class="card">
@@ -810,7 +813,7 @@ $('#sbackup').onclick=async()=>{
 // ================= settings =================
 async function loadSettings(){
   const {data}=await db.from('app_settings').select('*'); const m=Object.fromEntries(data.map(r=>[r.key,r.value]));
-  $('#squiz').value=String(m.quiz_mandatory); $('#spass').value=m.quiz_pass_percent;
+  $('#squiz').value=String(m.quiz_mandatory); $('#spass').value=m.quiz_pass_percent; $('#sai').value=m.daily_ai_messages??60;
   $('#smsg').value=m.home_message||'';
   const locked=Array.isArray(m.locked_levels)?m.locked_levels:[];
   $('#slocks').innerHTML=['A1','A2','B1','B2','C1','C2'].map(l=>
@@ -850,7 +853,7 @@ $('#suisave').onclick=async()=>{
   toast(error?error.message:'حُفظت إعدادات الواجهة');
 };
 $('#ssave').onclick=async()=>{
-  const {error}=await db.from('app_settings').upsert([{key:'quiz_mandatory',value:$('#squiz').value==='true'},{key:'quiz_pass_percent',value:+$('#spass').value}]);
+  const {error}=await db.from('app_settings').upsert([{key:'quiz_mandatory',value:$('#squiz').value==='true'},{key:'quiz_pass_percent',value:+$('#spass').value},{key:'daily_ai_messages',value:Math.max(0,Math.round(+$('#sai').value||0))}]);
   toast(error?error.message:'حُفظت الإعدادات');
 };
 
