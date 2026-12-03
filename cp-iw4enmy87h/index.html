@@ -366,14 +366,16 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
         <div class="card"><h3>الإعدادات</h3>
           <label class="field">رصيدك الآن بالدولار (من Claude Console ← Billing)<input id="apiCredit" type="number" min="0" step="0.01" style="width:130px"></label>
           <button class="btn sm" id="apiCreditSave" style="margin:6px 0 16px">حفظ الرصيد وبدء العدّ من الآن</button>
-          <label class="field">أقصى تكلفة لكل طالب في الشهر ($)<input id="apiMonth" type="number" min="0" step="0.05" style="width:130px"></label>
+          <label class="field">جمل الترجمة الفورية لكل طالب يوميًا<input id="apiSent" type="number" min="0" max="1000" style="width:130px"></label>
+          <button class="btn sm" id="apiSentSave" style="margin:6px 0 16px">حفظ عدد الجمل</button>
+          <label class="field">حدّ أمان: أقصى تكلفة لكل طالب في الشهر ($)<input id="apiMonth" type="number" min="0" step="0.05" style="width:130px"></label>
           <div class="dim" id="apiCapHint" style="font-size:12px;margin:4px 0 8px"></div>
           <button class="btn sm" id="apiMonthSave">حفظ الحد</button>
         </div>
       </div>
       <div class="charts2">
         <div class="card"><h3>حسب نوع الطلب — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>النوع</th><th>الطلبات</th><th>توكنز داخل</th><th>توكنز خارج</th><th>التكلفة</th></tr></thead><tbody id="apiKinds"></tbody></table></div></div>
-        <div class="card"><h3>أكثر الطلاب استهلاكًا — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>الطالب</th><th>جمل</th><th>اليوم</th><th>30 يومًا</th></tr></thead><tbody id="apiPhones"></tbody></table></div></div>
+        <div class="card"><h3>أكثر الطلاب استهلاكًا — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>الطالب</th><th>جمل اليوم</th><th>جمل 30 يومًا</th><th>تكلفة 30 يومًا</th></tr></thead><tbody id="apiPhones"></tbody></table></div></div>
       </div>
     </section>
 
@@ -875,7 +877,7 @@ async function loadApi(){
     ['📅','استهلاك اليوم',usd(t.nano,5),num(t.calls)+' طلب · '+num(t.sentences)+' جملة · '+num(t.phones)+' هاتف','hot'],
     ['🧾','آخر 30 يومًا',usd(nano30,4),num(sent30)+' جملة مترجمة'],
     ['🔤','متوسط تكلفة الجملة',perSentence?usd(perSentence,6):'—','ترجمة + شرح كامل'],
-    ['🎯','حد الطالب اليومي',usd(cap,4),perSentence?'≈ '+num(Math.floor(cap/perSentence))+' جملة يوميًا':'يظهر عدد الجمل بعد أول استخدام'],
+    ['🎯','حد الطالب اليومي',num(a.daily_sentences)+' جملة','وصلوا للحد اليوم: '+num(t.at_limit)+' طالب'],
     ['⏳','يكفي رصيدك',daysLeft==null?'—':num(daysLeft)+' يوم','بمعدل الاستهلاك الحالي'],
   ].map(([i,k,v,c,h])=>`<div class="card kpi ${h||''}"><div class="ic">${i}</div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${c}</div></div>`).join('');
   const span=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return d.toISOString().slice(0,10)});
@@ -886,15 +888,21 @@ async function loadApi(){
     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true}}}});
   const kname={translate:'ترجمة',explain:'شرح الجملة'};
   $('#apiKinds').innerHTML=(a.kinds||[]).map(k=>`<tr><td>${kname[k.kind]||esc(k.kind)} <small class="dim en">${esc(k.model)}</small></td><td>${num(k.calls)}</td><td>${num(k.in_tok)}</td><td>${num(k.out_tok)}</td><td class="en">${usd(k.nano,5)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد طلبات بعد</td></tr>';
-  $('#apiPhones').innerHTML=(a.phones||[]).map(p=>`<tr><td>${esc(p.who||p.device_id)}</td><td>${num(p.sentences)}</td><td class="en">${usd(p.today,5)}${cap&&Number(p.today)>=cap?' ⛔':''}</td><td class="en">${usd(p.nano,5)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا يوجد استخدام بعد</td></tr>';
+  const sc=Number(a.daily_sentences||0);
+  $('#apiPhones').innerHTML=(a.phones||[]).map(p=>`<tr><td>${esc(p.who||p.device_id)}</td><td>${num(p.today_sentences)} / ${num(sc)}${sc&&Number(p.today_sentences)>=sc?' ⛔':''}</td><td>${num(p.sentences)}</td><td class="en">${usd(p.nano,5)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا يوجد استخدام بعد</td></tr>';
   if(document.activeElement!==$('#apiCredit')) $('#apiCredit').value=Number(a.credit_usd||0);
   if(document.activeElement!==$('#apiMonth')) $('#apiMonth').value=Number(a.month_usd||0);
-  $('#apiCapHint').textContent=`= ${usd(cap,4)} لكل طالب يوميًا (الشهري ÷ 30). عند الوصول له يظهر للطالب «انتهت ترجمات اليوم» ويتجدّد غدًا.`;
+  if(document.activeElement!==$('#apiSent')) $('#apiSent').value=sc;
+  $('#apiCapHint').textContent=`= ${usd(cap,4)} يوميًا. حماية فقط ضد أي استخدام غير طبيعي؛ الطالب العادي يقف عند عدد الجمل قبلها.`;
 }
 $('#apiCreditSave').onclick=async()=>{
   const v=+$('#apiCredit').value; if(!(v>=0)) return toast('اكتب الرصيد بالدولار');
   if(!confirm(`ضبط الرصيد على $${v} وبدء العدّ من الآن؟`)) return;
   const {error}=await db.rpc('admin_set_api_credit',{p_usd:v}); toast(error?error.message:'حُفظ الرصيد ✅'); loadApi();
+};
+$('#apiSentSave').onclick=async()=>{
+  const v=Math.max(0,Math.round(+$('#apiSent').value||0));
+  const {error}=await db.from('app_settings').upsert([{key:'daily_translations',value:v}]); toast(error?error.message:'حُفظ عدد الجمل ✅'); loadApi();
 };
 $('#apiMonthSave').onclick=async()=>{
   const v=Math.max(0,+$('#apiMonth').value||0);

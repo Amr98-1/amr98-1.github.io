@@ -54325,7 +54325,7 @@ b7=b7.b==="ar"?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u
 s.push(A.bO(A.YS(A.K(b7,a3,a3,a3,a3,a3,A.ap(a3,a3,B.a6.au(0.85),a3,a3,a3,a3,a3,a3,a3,a3,13,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),new A.awV(b9),a3),a3,a3))
 s.push(B.aN)
 b7=A.a7("app_version",a3)
-s.push(A.bO(A.K(b7+" 1.0.6 \xb7 3",a3,a3,a3,a3,a3,A.ap(a3,a3,A.u($.x?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
+s.push(A.bO(A.K(b7+" 1.0.6 \xb7 4",a3,a3,a3,a3,a3,A.ap(a3,a3,A.u($.x?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
 return A.hD(s,a3,B.dq,!1)},
 $S:488}
 A.awN.prototype={
@@ -55110,7 +55110,7 @@ return this.dy.bs(s,new A.aOH(this,a,s))},
 UW(){var s,r=this.id
 if(r==null)r=null
 else{s=$.aa().b==="ar"
-if(r.a)r=s?"\u0627\u0646\u062a\u0647\u062a \u062a\u0631\u062c\u0645\u0627\u062a \u0627\u0644\u064a\u0648\u0645. \u064a\u062a\u062c\u062f\u0651\u062f \u0631\u0635\u064a\u062f\u0643 \u063a\u062f\u064b\u0627 \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627.":"You've used today's translations. They renew tomorrow."
+if(r.a)r=s?"\u0648\u0635\u0644\u062a\u064e \u0625\u0644\u0649 \u0627\u0644\u062d\u062f\u0651 \u0627\u0644\u0623\u0642\u0635\u0649 \u0627\u0644\u064a\u0648\u0645\u064a \u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0641\u0648\u0631\u064a\u0629. \u064a\u0645\u0643\u0646\u0643 \u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0647\u0627 \u0645\u062c\u062f\u062f\u064b\u0627 \u063a\u062f\u064b\u0627.":"You've reached today's maximum for the instant translator. You can use it again tomorrow."
 else r=s?"\u0627\u0644\u0645\u062a\u0631\u062c\u0645 \u0645\u062a\u0627\u062d \u0644\u0644\u0645\u0634\u062a\u0631\u0643\u064a\u0646 \u0641\u0642\u0637. \u0641\u0639\u0651\u0644 \u0627\u0634\u062a\u0631\u0627\u0643\u0643 \u062b\u0645 \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.":"The translator is for subscribers only. Activate your key and try again."}if(r==null)r=$.aa().b==="ar"?"\u062a\u0639\u0630\u0651\u0631\u062a \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0622\u0646. \u0627\u0636\u063a\u0637 \u0645\u0637\u0648\u0651\u0644\u064b\u0627 \u0648\u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.":"Translation failed. Press and hold to try again."
 return r},
 t6(){var s=0,r=A.p(t.H),q,p=2,o=[],n=this,m,l,k,j,i,h
@@ -56027,7 +56027,7 @@ q.ry=!0
 s=$.cF().b
 s===$&&A.a()
 r=t.z
-s.pf("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 3 \xb7 web"],t.N,r),r).k0(new A.abT(q))},
+s.pf("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 4 \xb7 web"],t.N,r),r).k0(new A.abT(q))},
 Dz(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$Dz=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cF().b
