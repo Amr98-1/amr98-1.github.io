@@ -54558,7 +54558,7 @@ c.push(B.aX)
 for(b=a0.e,a=b.length,k=0;k<b.length;b.length===a||(0,A.I)(b),++k){j=b[k]
 c.push(i.Y9(j,j,q))}c.push(i.aqw("__idk__",a2?"\u0644\u0627 \u0623\u0639\u0631\u0641":"I don't know"))
 c.push(B.aQ)
-b=a2?"\u0627\u062e\u062a\u0628\u0627\u0631 \u0635\u0627\u0631\u0645: \u064a\u064f\u062c\u062a\u0627\u0632 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0628\u0640 7 \u0625\u062c\u0627\u0628\u0627\u062a \u0635\u062d\u064a\u062d\u0629 \u0645\u0646 8\u060c \u0648\u0644\u0643\u0644 \u0633\u0624\u0627\u0644 \u0648\u0642\u062a \u0645\u062d\u062f\u062f. \u0644\u0627 \u062a\u062e\u0645\u0651\u0646: \u0627\u062e\u062a\u0631 \xab\u0644\u0627 \u0623\u0639\u0631\u0641\xbb \u0625\u0646 \u0644\u0645 \u062a\u0643\u0646 \u0645\u062a\u0623\u0643\u062f\u064b\u0627.":"Don't guess: pick \xabI don't know\xbb if you're not sure."
+b=a2?"\u064a\u064f\u062c\u062a\u0627\u0632 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0628\u0640 7 \u0625\u062c\u0627\u0628\u0627\u062a \u0635\u062d\u064a\u062d\u0629 \u0645\u0646 8\u060c \u0648\u0644\u0643\u0644 \u0633\u0624\u0627\u0644 \u0648\u0642\u062a \u0645\u062d\u062f\u062f. \u0644\u0627 \u062a\u062e\u0645\u0651\u0646: \u0627\u062e\u062a\u0631 \xab\u0644\u0627 \u0623\u0639\u0631\u0641\xbb \u0625\u0646 \u0644\u0645 \u062a\u0643\u0646 \u0645\u062a\u0623\u0643\u062f\u064b\u0627.":"Don't guess: pick \xabI don't know\xbb if you're not sure."
 c.push(A.B(b,h,h,h,h,h,A.ao(h,h,A.r($.w?f:g),h,h,h,h,h,h,h,h,12,h,h,h,h,1.6,!0,h,h,h,h,h,h,h,h),B.a3,h))
 return A.hM(c,h,B.eI,!1)},
 asy(a){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=2499277033,e=2568622604,d=". \u064a\u064f\u0639\u062f\u0651 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0645\u064f\u062c\u062a\u0627\u0632\u064b\u0627 \u0639\u0646\u062f \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629 \u0639\u0646 7 \u0623\u0633\u0626\u0644\u0629 \u0645\u0646 8 \u062e\u0644\u0627\u0644 \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0645\u062d\u062f\u062f.",c=h.ax
@@ -57073,7 +57073,7 @@ n=m?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u0647\u0627\
 k.push(A.bp(A.yK(A.B(n,q,q,q,q,q,A.ao(q,q,B.O.R(0.8),q,q,q,q,q,q,q,q,12.5,q,q,q,q,q,!0,q,q,q,q,q,q,q,q),q,q),new A.ayh(a),q),q,q))
 k.push(B.an)
 n=A.fC(B.VB,0.6)
-k.push(A.bp(A.aV(A.b([n,B.cs,A.B("6 Levels \xb7 1.0.6 \xb7 44",q,q,q,q,q,A.b1(11,A.r($.w?o:p),1.45,B.q),q,B.j)],l),B.o,B.k,B.m),q,q))
+k.push(A.bp(A.aV(A.b([n,B.cs,A.B("6 Levels \xb7 1.0.6 \xb7 45",q,q,q,q,q,A.b1(11,A.r($.w?o:p),1.45,B.q),q,B.j)],l),B.o,B.k,B.m),q,q))
 return A.hM(k,q,B.V7,!1)},
 $S:595}
 A.ayc.prototype={
@@ -59234,7 +59234,7 @@ q.xr=!0
 s=$.cE().b
 s===$&&A.a()
 r=t.z
-s.mu("report_device",A.Y(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 44 \xb7 web"],t.N,r),r).jq(new A.ada(q))},
+s.mu("report_device",A.Y(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 45 \xb7 web"],t.N,r),r).jq(new A.ada(q))},
 DU(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$DU=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cE().b

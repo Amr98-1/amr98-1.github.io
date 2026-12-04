@@ -50,7 +50,11 @@
     // without pitch change), Web Audio (short sounds) and the phone voice; the app reuses them.
     (function () {
       var a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', '');
-      var ctx = null, url = null, finish = null, sfx = {};
+      var ctx = null, url = null, finish = null, sfx = {}, src = null, t0 = 0, rt = 1;
+      // iPhone: with the ring/silent switch on, Safari mutes page sound (Web Audio, and the
+      // audio element too once Web Audio exists). «playback» = play like a video, switch or not.
+      function session() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+      session();
       function silentWav() {
         var b = new DataView(new ArrayBuffer(44 + 800)), w = function (o, t) { for (var i = 0; i < t.length; i++) b.setUint8(o + i, t.charCodeAt(i)); };
         w(0, 'RIFF'); b.setUint32(4, 36 + 800, true); w(8, 'WAVE'); w(12, 'fmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
@@ -58,6 +62,7 @@
         return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
       }
       function unlock() {
+        session();
         try {
           var AC = window.AudioContext || window.webkitAudioContext;
           if (AC && !ctx) ctx = new AC();
@@ -72,10 +77,23 @@
       }
       ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, unlock, { capture: true, passive: true }); });
       function end(r) { var f = finish; finish = null; if (f) f(r); }
+      function stopSrc() { if (src) { var s = src; src = null; try { s.onended = null; s.stop(); } catch (e) {} } }
       a.addEventListener('ended', function () { end('end'); });
+      // Backup when Safari refuses the audio element: Web Audio, unlocked by the first touch.
+      function viaCtx(bytes, rate, ok, no) {
+        if (!ctx) return no(new Error('no audio'));
+        if (ctx.state !== 'running') ctx.resume();
+        var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+        new Promise(function (y, n) { ctx.decodeAudioData(buf, y, n); }).then(function (d) {
+          if (finish !== ok) return;
+          var s = ctx.createBufferSource(); s.buffer = d; s.playbackRate.value = rate; s.connect(ctx.destination);
+          s.onended = function () { if (src === s) { src = null; end('end'); } };
+          src = s; t0 = ctx.currentTime; rt = rate; s.start(0);
+        }, function (e) { if (finish === ok) { finish = null; no(e); } });
+      }
       window.sixAudio = {
         play: function (bytes, rate) {
-          end('stop');
+          end('stop'); stopSrc(); session();
           return new Promise(function (ok, no) {
             if (url) URL.revokeObjectURL(url);
             url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
@@ -83,11 +101,11 @@
             a.defaultPlaybackRate = rate; a.playbackRate = rate; a.preservesPitch = true; a.webkitPreservesPitch = true;
             finish = ok;
             var p = a.play();
-            if (p) p.then(function () { a.playbackRate = rate; }, function (e) { if (finish === ok) { finish = null; no(e); } });
+            if (p) p.then(function () { a.playbackRate = rate; }, function () { if (finish === ok) viaCtx(bytes, rate, ok, no); });
           });
         },
-        stop: function () { try { a.pause(); } catch (e) {} end('stop'); },
-        pos: function () { return (a.currentTime || 0) * 1000; },
+        stop: function () { try { a.pause(); } catch (e) {} stopSrc(); end('stop'); },
+        pos: function () { return src ? (ctx.currentTime - t0) * rt * 1000 : (a.currentTime || 0) * 1000; },
         sfx: function (src) {
           if (!ctx) return;
           if (ctx.state !== 'running') ctx.resume();
