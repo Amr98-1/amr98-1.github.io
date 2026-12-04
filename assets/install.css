@@ -1,0 +1,40 @@
+/* install guide modal: Android / iPhone walkthrough (used by site.js) */
+.modal{--surface:#17120F;--surface2:#261D17;--line:rgba(255,200,160,.18);--text2:rgba(247,240,233,.64);--ember:#FF7A1A;--ember2:#FFB067;--mastered:#3FCF8E;color:#F7F0E9;font-family:'IBM Plex Sans Arabic',sans-serif}
+/* ===== install guide modal  ===== */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fade .25s}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.modal-box{position:relative;width:min(440px,100%);max-height:94vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px 20px 20px}
+.modal-box h3{text-align:center;margin:4px 0 14px;font-size:18px}
+.modal .x{position:absolute;top:14px;inset-inline-start:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--surface2);color:var(--text2);cursor:pointer;font-size:14px}
+.modal video{width:100%;border-radius:18px;background:#000}
+.vid{position:relative;border-radius:20px;background:#000;overflow:hidden}
+.vphone{margin:18px auto 0;width:220px;height:360px;border-radius:30px;background:#151517;border:6px solid #2a2a2e;position:relative;overflow:hidden}
+.vscene{position:absolute;inset:0;padding:16px 12px;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .45s}
+.vscene.on{opacity:1}
+.vbar{height:22px;border-radius:8px;background:#2a2a2e;font:500 11px Inter;color:#aaa;display:flex;align-items:center;padding:0 8px;direction:ltr}
+.vbox{background:#222226;border-radius:14px;padding:12px;font-size:12.5px;color:#ddd;line-height:1.7}
+.vbox b{color:#fff}
+.vbtn{display:block;text-align:center;padding:9px;border-radius:10px;background:var(--ember);color:#1a0a00;font-weight:700;font-size:13px}
+.vbtn.g{background:#2f6fe4;color:#fff}
+.vbtn.s{background:#333;color:#ddd}
+.vrow{display:flex;gap:8px}.vrow .vbtn{flex:1}
+.vicon{width:64px;height:64px;margin:20px auto 6px;border-radius:16px}
+.vcenter{text-align:center;color:#ddd;font-size:13px}
+.vtoggle{display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+.vtoggle i{width:38px;height:22px;border-radius:12px;background:#444;position:relative;transition:background .3s}
+.vtoggle i::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:right .3s}
+.vtoggle.on i{background:#2f6fe4}.vtoggle.on i::after{right:19px}
+.tap{position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;pointer-events:none;opacity:0;transform:scale(.6);transition:all .35s}
+.tap.on{opacity:1;transform:scale(1)}
+.tap.press{transform:scale(.7);background:rgba(255,255,255,.6)}
+.vcap{min-height:58px;text-align:center;padding:14px 14px 4px;color:#eee;font-size:15px;line-height:1.6}
+.vcap small{display:block;color:var(--ember2);font-size:12px;margin-bottom:2px}
+.vctrl{display:flex;align-items:center;gap:10px;padding:10px 14px 14px}
+.vctrl button{width:36px;height:36px;border-radius:50%;border:0;background:#222;color:#fff;cursor:pointer;font-size:13px;flex:none}
+.vprog{flex:1;height:4px;background:#333;border-radius:4px;overflow:hidden;direction:ltr}
+.vprog i{display:block;height:100%;width:0;background:var(--ember)}
+.vtime{font:500 12px Inter;color:#999;flex:none;direction:ltr}
+.vok{width:54px;height:54px;margin:40px auto 10px;border-radius:50%;background:var(--mastered);display:grid;place-items:center;color:#fff;font-size:28px}
+
+.modal .en,.modal .vcenter b{direction:ltr;unicode-bidi:isolate}

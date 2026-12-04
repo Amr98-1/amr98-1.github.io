@@ -16,7 +16,8 @@
   let player = null;
 
   async function openGuide(kind) {
-    title.textContent = kind === 'ios' ? 'إضافة 6 Levels إلى شاشة الآيفون' : 'طريقة تثبيت 6 Levels على أندرويد';
+    const name = '⁦6 Levels⁩'; // isolated so RTL text keeps «6 Levels» in order
+    title.textContent = kind === 'ios' ? `إضافة ${name} إلى شاشة الآيفون` : `طريقة تثبيت ${name} على أندرويد`;
     modal.hidden = false; document.body.style.overflow = 'hidden';
     const video = `assets/install-${kind}.mp4`;
     let hasVideo = false;
