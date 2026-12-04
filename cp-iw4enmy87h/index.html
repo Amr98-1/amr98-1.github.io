@@ -349,12 +349,12 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
     </section>
 
     <!-- ---------- settings ---------- -->
-    <!-- ---------- Claude API spend ---------- -->
+    <!-- ---------- API spend ---------- -->
     <section id="api" hidden>
-      <div class="page-h"><div><h2>الاستهلاك والأرصدة</h2><p>كل خدمة تُدفع بالاستهلاك لها قسم هنا. ⁦Claude API⁩ (المترجم الفوري): يُحسب كل طلب من عدد التوكنز الحقيقي الذي يرجعه Claude × سعر Haiku 5.5. يتحدّث تلقائيًا كل 10 ثوانٍ.</p></div><button class="btn ghost" onclick="loadApi()">↻ تحديث</button></div>
+      <div class="page-h"><div><h2>الاستهلاك والأرصدة</h2><p>كل خدمة تُدفع بالاستهلاك لها قسم هنا. خدمة الترجمة والمساعد: يُحسب كل طلب من عدد التوكنز الحقيقي × سعر الخدمة. يتحدّث تلقائيًا كل 10 ثوانٍ.</p></div><button class="btn ghost" onclick="loadApi()">↻ تحديث</button></div>
       <div class="card" style="margin-bottom:16px">
         <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px">
-          <div><div style="color:var(--t2);font-size:13px">🤖 ⁦Claude API⁩ — المتبقي من رصيدك</div><div id="apiLeft" style="font-size:44px;font-weight:800;direction:ltr;text-align:right">—</div></div>
+          <div><div style="color:var(--t2);font-size:13px">🤖 رصيد خدمة الترجمة — المتبقي</div><div id="apiLeft" style="font-size:44px;font-weight:800;direction:ltr;text-align:right">—</div></div>
           <div style="color:var(--t2);font-size:13px;line-height:1.9" id="apiOf"></div>
         </div>
         <div style="height:12px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:14px"><div id="apiBar" style="height:100%;width:0;background:linear-gradient(90deg,#ffc27a,#ff7a1a);transition:width .6s"></div></div>
@@ -363,7 +363,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
       <div class="charts">
         <div class="card"><h3>الاستهلاك اليومي — آخر 30 يومًا ($)</h3><div class="chart-box"><canvas id="chApi"></canvas></div></div>
         <div class="card"><h3>الإعدادات</h3>
-          <label class="field">رصيدك الآن بالدولار (من Claude Console ← Billing)<input id="apiCredit" type="number" min="0" step="0.01" style="width:130px"></label>
+          <label class="field">رصيدك الآن بالدولار (من لوحة مزوّد الخدمة ← Billing)<input id="apiCredit" type="number" min="0" step="0.01" style="width:130px"></label>
           <button class="btn sm" id="apiCreditSave" style="margin:6px 0 16px">حفظ الرصيد وبدء العدّ من الآن</button>
           <label class="field">جمل الترجمة الفورية لكل طالب يوميًا<input id="apiSent" type="number" min="0" max="1000" style="width:130px"></label>
           <button class="btn sm" id="apiSentSave" style="margin:6px 0 16px">حفظ عدد الجمل</button>
@@ -868,7 +868,7 @@ $('#sbackup').onclick=async()=>{
   }catch(e){ log.textContent='تعذّر التحميل: '+e.message; }
 };
 
-// ================= Claude API spend =================
+// ================= API spend =================
 // Amounts arrive in nano-dollars (1 $ = 1,000,000,000) so nothing is lost to rounding.
 const usd=(n,d=4)=>'$'+(Number(n||0)/1e9).toFixed(d);
 let apiTimer=null;
