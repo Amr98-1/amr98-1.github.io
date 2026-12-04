@@ -291,6 +291,21 @@ footer{padding:40px 0 30px}
   .count .box{padding:46px 20px}
   .cue{display:none}
 }
+/* buy-a-key section */
+.buy{border-radius:44px;padding:70px 60px;text-align:center;max-width:1000px;margin:0 auto}
+.buy > p{color:var(--t2);font-size:18px;margin:14px auto 40px;max-width:620px}
+.bsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:right}
+.bst{border-radius:26px;padding:26px 24px;position:relative;background:rgba(255,255,255,.03)}
+.bst .n{display:grid;place-items:center;width:40px;height:44px;margin-bottom:14px;font:700 18px var(--en,Lexend);color:var(--ink);background:linear-gradient(160deg,#FFB070,#FF6A1A 55%,#C2410C);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.bst h3{font:700 19px var(--disp);margin-bottom:6px}
+.bst p{font-size:14.5px;color:var(--t2)}
+.paym{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px 0 30px}
+.pm{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:10px 18px;font-size:15px;background:rgba(255,255,255,.04);color:var(--t2)}
+.pm svg{width:20px;height:20px;color:var(--amber)}
+.pm em{font-style:normal;font-size:11.5px;color:var(--ink);background:var(--amber);border-radius:99px;padding:1px 8px;font-weight:600}
+.buybtn{opacity:.55;cursor:not-allowed;pointer-events:none}
+.buynote{margin-top:16px;font-size:15px;color:var(--amber)}
+@media (max-width:900px){.bsteps{grid-template-columns:1fr}.buy{padding:46px 22px}}
 </style>
 <link rel="stylesheet" href="assets/cursor.css">
 </head>
@@ -304,7 +319,7 @@ footer{padding:40px 0 30px}
 
 <header class="nav"><div class="bar glass">
   <a href="#hero" class="mark"><svg viewBox="64 53 172 194"><defs><radialGradient id="em" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFC27A"/><stop offset=".5" stop-color="#FF7A1A"/><stop offset="1" stop-color="#7A2E00"/></radialGradient></defs><polygon points="150,66 222.75,108 222.75,192 150,234 77.25,192 77.25,108" fill="url(#em)" stroke="url(#em)" stroke-width="26" stroke-linejoin="round"/><path fill="#1A0A00" d="M184.69 125.6 160.17 128.63Q159.2 123.48 156.93 121.36Q154.66 119.24 151.33 119.24Q145.34 119.24 142.01 125.3Q139.59 129.66 138.44 143.95Q142.86 139.46 147.52 137.32Q152.18 135.17 158.29 135.17Q170.16 135.17 178.37 143.64Q186.57 152.12 186.57 165.14Q186.57 173.92 182.42 181.18Q178.28 188.45 170.92 192.17Q163.56 195.89 152.48 195.89Q139.16 195.89 131.11 191.35Q123.06 186.81 118.24 176.85Q113.43 166.89 113.43 150.48Q113.43 126.45 123.54 115.28Q133.65 104.11 151.57 104.11Q162.17 104.11 168.32 106.56Q174.46 109.01 178.52 113.73Q182.57 118.46 184.69 125.6ZM139.28 165.14Q139.28 172.34 142.92 176.43Q146.55 180.52 151.82 180.52Q156.66 180.52 159.93 176.82Q163.2 173.13 163.2 165.8Q163.2 158.29 159.81 154.36Q156.42 150.42 151.39 150.42Q146.25 150.42 142.76 154.24Q139.28 158.05 139.28 165.14Z"/></svg><em>Levels</em></a>
-  <nav><a href="#try">جرّب الشرح</a><a href="#levels">المستويات</a><a href="#inside">المميزات</a><a href="#download">التحميل</a><a href="#faq">أسئلة</a></nav>
+  <nav><a href="#try">جرّب الشرح</a><a href="#levels">المستويات</a><a href="#inside">المميزات</a><a href="#download">التحميل</a><a href="#buy">شراء المفتاح</a><a href="#faq">أسئلة</a></nav>
   <a href="#download" class="go">حمّل التطبيق<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a>
 </div></header>
 
@@ -400,11 +415,31 @@ footer{padding:40px 0 30px}
     <h2 style="margin-top:20px">جملتك الأولى <span>بانتظارك.</span></h2>
     <p>مفتاح تفعيل واحد، وتقدّمك ينتقل معك أينما كنت.</p>
     <div class="plats">
-      <div class="pl rim"><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M5.6 9.6a6.4 6.4 0 0 1 12.8 0z"/><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M7.8 3.4 9 5.4M16.2 3.4 15 5.4"/><rect x="5.6" y="10.4" width="12.8" height="8.4" rx="1.6" fill="currentColor"/><rect x="2.6" y="10.4" width="2.2" height="6.2" rx="1.1" fill="currentColor"/><rect x="19.2" y="10.4" width="2.2" height="6.2" rx="1.1" fill="currentColor"/><rect x="8" y="17.6" width="2.4" height="4" rx="1.2" fill="currentColor"/><rect x="13.6" y="17.6" width="2.4" height="4" rx="1.2" fill="currentColor"/></svg><h3>أندرويد</h3><p>ملف موقَّع بتوقيعنا الرسمي · الإصدار <span class="lat">1.0.8</span></p><a href="downloads/6-Levels.apk" download="6-Levels.apk" id="apkBtn" class="go">تحميل التطبيق<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a><button type="button" class="howlink" id="howBtn">طريقة التثبيت</button></div>
+      <div class="pl rim"><span class="soon">قريبًا على <span class="lat">Google Play</span></span><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M5.6 9.6a6.4 6.4 0 0 1 12.8 0z"/><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M7.8 3.4 9 5.4M16.2 3.4 15 5.4"/><rect x="5.6" y="10.4" width="12.8" height="8.4" rx="1.6" fill="currentColor"/><rect x="2.6" y="10.4" width="2.2" height="6.2" rx="1.1" fill="currentColor"/><rect x="19.2" y="10.4" width="2.2" height="6.2" rx="1.1" fill="currentColor"/><rect x="8" y="17.6" width="2.4" height="4" rx="1.2" fill="currentColor"/><rect x="13.6" y="17.6" width="2.4" height="4" rx="1.2" fill="currentColor"/></svg><h3>أندرويد</h3><p>ملف موقَّع بتوقيعنا الرسمي · الإصدار <span class="lat">1.0.8</span></p><a href="downloads/6-Levels.apk" download="6-Levels.apk" id="apkBtn" class="go">تحميل التطبيق<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a><button type="button" class="howlink" id="howBtn">طريقة التثبيت</button></div>
       <div class="pl rim"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M3 12h18"/></svg><h3>المتصفح</h3><p>على الحاسوب أو الهاتف، دون تحميل أي شيء.</p><a href="app/" class="ghost rim">افتح التطبيق</a></div>
-      <div class="pl rim"><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zM15.53 3.83c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></svg><h3>آيفون</h3><p>افتح الرابط من Safari وأضفه إلى الشاشة الرئيسية، فيعمل بملء الشاشة مثل أي تطبيق.</p><a href="app/" class="go">افتح نسخة الآيفون<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a><button type="button" class="howlink" id="howIosBtn">شاهد الشرح (30 ثانية)</button></div>
+      <div class="pl rim"><span class="soon">قريبًا على <span class="lat">App Store</span></span><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zM15.53 3.83c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></svg><h3>آيفون</h3><p>افتح الرابط من Safari وأضفه إلى الشاشة الرئيسية، فيعمل بملء الشاشة مثل أي تطبيق.</p><a href="app/" class="go">افتح نسخة الآيفون<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a><button type="button" class="howlink" id="howIosBtn">شاهد الشرح (30 ثانية)</button></div>
     </div>
-    <div class="pay"><b>الشراء من الموقع قريبًا:</b> البطاقات البنكية · المحافظ الإلكترونية · التحويل الفوري</div>
+  </div>
+</div></section>
+
+<!-- ============ buy a key ============ -->
+<section id="buy" data-gem="dl" style="padding-top:20px"><div class="wrap">
+  <div class="buy glass rv">
+    <span class="kick rim">شراء المفتاح</span>
+    <h2 style="margin-top:20px">مفتاح واحد <span>يفتح المستويات الستة.</span></h2>
+    <p>مفتاح التفعيل هو كود تُدخله في التطبيق مرة واحدة، فتُفتح لك كل المستويات طوال مدة اشتراكك، على أندرويد أو الآيفون أو المتصفح.</p>
+    <div class="bsteps">
+      <div class="bst rim"><span class="n">1</span><h3>اختر اشتراكك</h3><p>حدّد المدة التي تناسبك.</p></div>
+      <div class="bst rim"><span class="n">2</span><h3>ادفع بالطريقة التي تفضّلها</h3><p>بطاقة بنكية أو محفظة إلكترونية أو تحويل فوري.</p></div>
+      <div class="bst rim"><span class="n">3</span><h3>استلم الكود وفعّله</h3><p>يصلك المفتاح، فتُدخله في التطبيق وتبدأ مباشرةً.</p></div>
+    </div>
+    <div class="paym">
+      <span class="pm rim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>البطاقات البنكية<em>قريبًا</em></span>
+      <span class="pm rim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9.5h13a2 2 0 0 0 0-4H6"/></svg>المحافظ الإلكترونية<em>قريبًا</em></span>
+      <span class="pm rim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>التحويل الفوري<em>قريبًا</em></span>
+    </div>
+    <span class="go buybtn" aria-disabled="true">شراء المفتاح · قريبًا<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></span>
+    <div class="buynote">سيتم إضافة طرق الدفع قريبًا.</div>
   </div>
 </div></section>
 

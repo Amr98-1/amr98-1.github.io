@@ -18,10 +18,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
+  <!-- connect early to the places the app loads from (faster first open) -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://xxzuhyihpukkmvcnkamf.supabase.co" crossorigin>
+  <link rel="preload" href="main.dart.js" as="script">
   <title>6 Levels</title>
   <link rel="manifest" href="manifest.json">
   <style>
-    html, body { margin: 0; height: 100%; background: #0B0B0C; }
+    html, body { margin: 0; height: 100%; background: #0B0B0C; overflow: hidden; overscroll-behavior: none; }
+    /* iPhone Safari: no text-selection loupe, copy menu or grey flash on long-press (hold-to-explain, hold-to-talk) */
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
     /* splash shown while the app loads */
     #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
               font-family: system-ui, sans-serif; color: #9A968F; font-size: 14px; transition: opacity .4s; }
@@ -37,8 +44,67 @@
       if (s) { s.style.opacity = 0; setTimeout(function () { s.remove(); }, 400); }
     });
   </script>
+  <script>
+    // Sound for iPhone Safari. Safari plays sound only from a touch, but the app downloads
+    // each sentence first. So the first touch unlocks one audio element (sentences, speed
+    // without pitch change), Web Audio (short sounds) and the phone voice; the app reuses them.
+    (function () {
+      var a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', '');
+      var ctx = null, url = null, finish = null, sfx = {};
+      function silentWav() {
+        var b = new DataView(new ArrayBuffer(44 + 800)), w = function (o, t) { for (var i = 0; i < t.length; i++) b.setUint8(o + i, t.charCodeAt(i)); };
+        w(0, 'RIFF'); b.setUint32(4, 36 + 800, true); w(8, 'WAVE'); w(12, 'fmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+        b.setUint32(24, 8000, true); b.setUint32(28, 16000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, 800, true);
+        return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+      }
+      function unlock() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && !ctx) ctx = new AC();
+          if (ctx && ctx.state !== 'running') ctx.resume();
+          if (ctx) { var s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); }
+        } catch (e) {}
+        if (!a.dataset.ok) {
+          var sil = a.src = silentWav();
+          var p = a.play(); if (p) p.then(function () { a.dataset.ok = '1'; if (a.src === sil) a.pause(); }, function () {});
+        }
+        try { if (window.speechSynthesis && !window._ttsOk) { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); window._ttsOk = 1; } } catch (e) {}
+      }
+      ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, unlock, { capture: true, passive: true }); });
+      function end(r) { var f = finish; finish = null; if (f) f(r); }
+      a.addEventListener('ended', function () { end('end'); });
+      window.sixAudio = {
+        play: function (bytes, rate) {
+          end('stop');
+          return new Promise(function (ok, no) {
+            if (url) URL.revokeObjectURL(url);
+            url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+            a.src = url;
+            a.defaultPlaybackRate = rate; a.playbackRate = rate; a.preservesPitch = true; a.webkitPreservesPitch = true;
+            finish = ok;
+            var p = a.play();
+            if (p) p.then(function () { a.playbackRate = rate; }, function (e) { if (finish === ok) { finish = null; no(e); } });
+          });
+        },
+        stop: function () { try { a.pause(); } catch (e) {} end('stop'); },
+        pos: function () { return (a.currentTime || 0) * 1000; },
+        sfx: function (src) {
+          if (!ctx) return;
+          if (ctx.state !== 'running') ctx.resume();
+          var go = function (buf) { var s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(0); };
+          if (sfx[src] instanceof AudioBuffer) return go(sfx[src]);
+          if (sfx[src]) return;
+          sfx[src] = fetch(src).then(function (r) { return r.arrayBuffer(); })
+            .then(function (b) { return new Promise(function (ok, no) { ctx.decodeAudioData(b, ok, no); }); })
+            .then(function (buf) { sfx[src] = buf; go(buf); }, function () { delete sfx[src]; });
+        }
+      };
+      // keep the app on the phone for fast openings (sw.js)
+      if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    })();
+  </script>
   <!-- iPhone Safari (not yet on the home screen): one-line hint, dismissible -->
-  <div id="iosHint" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1C1C1F;border:1px solid rgba(255,138,61,.35);color:#F3EFE8;font:14px/1.5 system-ui,sans-serif;direction:rtl">
+  <div id="iosHint" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1C1C1F;border:1px solid rgba(255,138,61,.35);color:#F3EFE8;font:14px/1.5 system-ui,sans-serif;direction:rtl">
     <span style="flex:1">لتشغيله كتطبيق: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span>
     <button id="iosHintX" aria-label="إغلاق" style="background:none;border:0;color:#9A968F;font-size:18px;padding:4px 6px">✕</button>
   </div>
@@ -49,9 +115,9 @@
       var seen = false; try { seen = localStorage.getItem('ios_hint_off') === '1'; } catch (e) {}
       if (!ios || standalone || seen) return;
       var h = document.getElementById('iosHint');
-      setTimeout(function () { h.hidden = false; }, 2500);
-      setTimeout(function () { h.hidden = true; }, 14000);
-      document.getElementById('iosHintX').onclick = function () { h.hidden = true; try { localStorage.setItem('ios_hint_off', '1'); } catch (e) {} };
+      setTimeout(function () { h.style.display = 'flex'; }, 2500);
+      setTimeout(function () { h.style.display = 'none'; }, 14000);
+      document.getElementById('iosHintX').onclick = function () { h.style.display = 'none'; try { localStorage.setItem('ios_hint_off', '1'); } catch (e) {} };
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
