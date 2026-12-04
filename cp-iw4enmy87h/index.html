@@ -466,9 +466,8 @@ $('#lbtn').onclick = async () => {
   if(!email) return toast('اكتب البريد أولًا');
   if(!sent){
     $('#lbtn').disabled=true;
-    // only the owner and admins receive a code; any other email is refused before anything is sent
-    const {data:allowed}=await db.rpc('panel_email_allowed',{p_email:email});
-    if(!allowed){ $('#lbtn').disabled=false; return toast('هذا البريد غير مصرّح له بدخول لوحة التحكم'); }
+    // Send the code straight away. boot() checks admin rights after sign-in and
+    // refuses non-admins, so the panel never reveals whether an email is an admin.
     const {error}=await db.auth.signInWithOtp({email, options:{shouldCreateUser:false}});
     $('#lbtn').disabled=false;
     if(error) return toast(error.message);
