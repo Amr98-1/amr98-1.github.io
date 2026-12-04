@@ -151,6 +151,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
   .kpis{grid-template-columns:1fr 1fr}
   .page-h h2{font-size:22px}
 }
+.lvpill{background:rgba(255,122,46,.14);color:var(--ember);font-weight:700}
 </style>
 </head>
 <body>
@@ -778,8 +779,20 @@ function groupUsers(list){
 }
 const OPEN_DEV=new Set(); let DEV_KEYS=[];
 function toggleDev(k){ OPEN_DEV.has(k)?OPEN_DEV.delete(k):OPEN_DEV.add(k); renderUsers(); }
+// Placement test result (save_placement) + the level the user is studying now.
+const LVLS=['A1','A2','B1','B2','C1','C2'];
+function levelCell(u){
+  const lv=LVLS.includes(u.placed_level)?u.placed_level:null, cur=LVLS.includes(u.current_level)?u.current_level:null;
+  if(!lv&&!cur) return '<span class="muted">—</span>';
+  const sc=u.placement_scores&&typeof u.placement_scores==='object'?LVLS.filter(l=>l in u.placement_scores).map(l=>`${l}: ${Number(u.placement_scores[l])}/8`).join(' · '):'';
+  let h='';
+  if(lv) h+=`<span class="pill lvpill en" title="${esc('نتيجة اختبار تحديد المستوى'+(u.placed_at?' · '+fmtDate(u.placed_at):'')+(sc?' — '+sc:''))}">${lv}</span><div class="muted" style="font-size:11px">اختبار ${u.placed_at?fmtDate(u.placed_at):''}</div>`;
+  else h+='<div class="muted" style="font-size:11px">لم يختبر</div>';
+  if(cur) h+=`<div class="muted" style="font-size:11px">يدرس الآن: <span class="en">${cur}</span></div>`;
+  return h;
+}
 function userRow(u,sub){
-  return `<tr${sub?' class="subrow"':''}><td>${sub?'<span class="muted">↳ </span>':''}${u.is_guest?'<span class="pill p-guest">ضيف</span>':esc(u.full_name)}${isVip(u)?' <span class="pill vippill">♛ VIP</span>':''}</td><td class="en">${esc(u.email)}</td><td class="en">${esc(u.phone)}</td>
+  return `<tr${sub?' class="subrow"':''}><td>${sub?'<span class="muted">↳ </span>':''}${u.is_guest?'<span class="pill p-guest">ضيف</span>':esc(u.full_name)}${isVip(u)?' <span class="pill vippill">♛ VIP</span>':''}</td><td>${levelCell(u)}</td><td class="en">${esc(u.email)}</td><td class="en">${esc(u.phone)}</td>
     <td>${u.age??'—'}</td><td>${u.gender==='male'?'ذكر':u.gender==='female'?'أنثى':'—'}</td>
     <td>${num(u.studied)}</td><td style="color:var(--ok)">${num(u.mastered)}</td><td style="color:var(--ember)">${num(u.review)}</td>
     <td>${num(Math.round(u.seconds/60))} د</td><td class="code" onclick="${u.key_code?`copy('${u.key_code}')`:''}">${u.key_code??'—'}</td><td>${flagCell(u.country)}</td><td class="muted" title="${esc(u.user_agent)}">${esc(u.phone_model||u.device_name)||'—'}</td>
@@ -788,14 +801,14 @@ function userRow(u,sub){
 }
 function renderUsers(){
   const q=$('#uq').value.trim().toLowerCase();
-  const match=u=>[u.full_name,u.email,u.phone,u.key_code,u.country,countryName(u.country),u.phone_model,u.last_ip].join(' ').toLowerCase().includes(q);
+  const match=u=>[u.full_name,u.placed_level,u.email,u.phone,u.key_code,u.country,countryName(u.country),u.phone_model,u.last_ip].join(' ').toLowerCase().includes(q);
   const groups=groupUsers(USERS);
   const rows=groups.filter(g=>!q||[g.main,...g.others].some(match));
   const online=groups.filter(g=>Date.now()-g.seen<10*60e3).length;
   const guests=groups.filter(g=>g.main.is_guest).length;
   $('#ucount').textContent=`${num(groups.length)} مستخدم (هاتف)، منهم ${num(guests)} ضيف · متصل الآن: ${num(online)}`+(USERS.length>groups.length?` · إجمالي الحسابات: ${num(USERS.length)}`:'');
   renderCountries();
-  $('#utable').innerHTML=`<thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>العمر</th><th>الجنس</th><th>درس</th><th>أتقن</th><th>للمراجعة</th><th>وقت التعلم</th><th>المفتاح</th><th>الدولة</th><th>الهاتف المستخدم</th><th>IP</th><th>الإصدار</th><th>ينتهي</th><th>آخر ظهور</th></tr></thead><tbody>`+
+  $('#utable').innerHTML=`<thead><tr><th>الاسم</th><th>المستوى</th><th>البريد</th><th>الهاتف</th><th>العمر</th><th>الجنس</th><th>درس</th><th>أتقن</th><th>للمراجعة</th><th>وقت التعلم</th><th>المفتاح</th><th>الدولة</th><th>الهاتف المستخدم</th><th>IP</th><th>الإصدار</th><th>ينتهي</th><th>آخر ظهور</th></tr></thead><tbody>`+
   (rows.length?rows.map((g,i)=>{
     const k=deviceKey(g.main), open=OPEN_DEV.has(k); DEV_KEYS[i]=k;
     let h=userRow(g.main,false);
@@ -804,7 +817,7 @@ function renderUsers(){
       if(open) h+=g.others.map(u=>userRow(u,true)).join('');
     }
     return h;
-  }).join(''):'<tr><td colspan="16" class="empty">لا يوجد مستخدمون مطابقون</td></tr>')+'</tbody>';
+  }).join(''):'<tr><td colspan="17" class="empty">لا يوجد مستخدمون مطابقون</td></tr>')+'</tbody>';
 }
 $('#uq').oninput=debounce(renderUsers);
 

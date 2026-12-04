@@ -1,7 +1,7 @@
 // 6 Levels web app: keeps the app on the phone so it opens fast (iPhone Safari / home screen).
 // BUILD is replaced with a new stamp on every web build (see CLAUDE.md), so a new
 // version is downloaded in the background and used from the next opening.
-const BUILD = '202612042314';
+const BUILD = '202612042323';
 const APP = 'app-' + BUILD;      // this version's files
 const CDN = 'cdn-v1';            // CanvasKit + fonts (their URLs never change)
 const VOICE = 'voice-v1';        // recorded sentences (/v/<hash>.mp3|json, never change)
