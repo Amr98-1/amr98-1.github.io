@@ -50,7 +50,7 @@
           <div style="flex:1"></div>
           <span class="vbtn" data-tap>افتح التطبيق الآن</span>
           ${bottomBar(false)}` },
-      { cap: 'اضغط زر المشاركة ⬆ أسفل الشاشة. (إن لم تجده، اضغط زر النقاط ··· ثم «مشاركة»).', html: `
+      { cap: 'اضغط زر المشاركة ⬆ أسفل الشاشة. (وإن لم تجده، فاضغط زر النقاط ··· ثم «مشاركة».)', html: `
           <div class="vbar">🔒 6levelsapp.com/app</div>
           <div class="vbox" style="text-align:center"><b class="en">6 Levels</b><br>مفتاح التفعيل</div>
           ${bottomBar(true)}` },
@@ -61,7 +61,7 @@
             <div style="padding:8px 0;border-bottom:1px solid #333">إضافة إلى المفضلة ☆</div>
             <div style="padding:8px 0;border-bottom:1px solid #333" data-tap><b>إضافة إلى الشاشة الرئيسية</b> ⊞</div>
             <div style="padding:8px 0">طباعة</div></div>` },
-      { cap: 'تأكد أن «فتح كتطبيق ويب» مفعّل، ثم اضغط «إضافة».', html: `
+      { cap: 'تأكّد أنّ خيار «فتح كتطبيق ويب» مفعّل، ثم اضغط «إضافة».', html: `
           <div style="display:flex;justify-content:space-between;font-size:13px;color:#4a9eff;padding:2px 4px"><span>إلغاء</span><b style="color:#fff">إضافة إلى الشاشة</b><span data-tap>إضافة</span></div>
           <div class="vbox" style="display:flex;align-items:center;gap:10px"><img src="${icon}" style="width:44px;border-radius:11px" alt=""><div><b class="en">6 Levels</b><br><span class="en" style="font-size:11px;color:#888">6levelsapp.com</span></div></div>
           <div class="vbox vtoggle on">فتح كتطبيق ويب <i></i></div>` },
@@ -81,7 +81,7 @@
           <div style="flex:1"></div>
           <span class="vbtn" data-tap>⬇ تحميل التطبيق</span>
           <span class="vbtn s">▶ طريقة التثبيت</span>` },
-      { cap: 'إن ظهرت رسالة تحذير، اضغط «تنزيل على أي حال». الملف آمن وصادر عنّا.', html: `
+      { cap: 'إن ظهرت رسالة تحذير، فاضغط «تنزيل على أي حال». الملف آمن وصادر عنّا.', html: `
           <div class="vbar">🔒 6levelsapp.com</div>
           <div style="flex:1"></div>
           <div class="vbox"><b>قد يكون هذا الملف ضارًّا</b><br>هل تريد الاحتفاظ بالملف <span class="en">6-Levels.apk</span> على أي حال؟
@@ -94,7 +94,7 @@
           <div style="flex:1"></div>
           <div class="vbox"><b>لا يُسمح بالتثبيت</b><br>لأسباب أمنية، لا يُسمح لهاتفك بتثبيت تطبيقات غير معروفة من هذا المصدر.
             <div class="vrow" style="margin-top:10px"><span class="vbtn s">إلغاء</span><span class="vbtn g" data-tap>الإعدادات</span></div></div>` },
-      { cap: 'فعّل «السماح من هذا المصدر»، ثم ارجع إلى الخلف.', toggle: true, html: `
+      { cap: 'فعّل «السماح من هذا المصدر»، ثم عُد إلى الصفحة السابقة.', toggle: true, html: `
           <div class="vbox"><b>تثبيت تطبيقات غير معروفة</b></div>
           <div class="vbox vtoggle" data-tap>السماح من هذا المصدر <i></i></div>
           <div style="flex:1"></div>
@@ -103,7 +103,7 @@
           <div style="flex:1"></div>
           <div class="vbox vcenter"><img class="vicon" style="margin-top:4px" src="${icon}" alt=""><b>6 Levels</b><br>هل تريد تثبيت هذا التطبيق؟
             <div class="vrow" style="margin-top:12px"><span class="vbtn s">إلغاء</span><span class="vbtn g" data-tap>تثبيت</span></div></div>` },
-      { cap: 'إن ظهرت رسالة «Play Protect»، اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».', html: `
+      { cap: 'إن ظهرت رسالة «Play Protect»، فاضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».', html: `
           <div style="flex:1"></div>
           <div class="vbox"><b>تطبيق غير معروف</b><br>لم يتعرّف <span class="en">Play Protect</span> على مطوّر هذا التطبيق.
             <div style="color:#8ab4f8;margin:8px 0">مزيد من التفاصيل ⌄</div>
@@ -111,7 +111,7 @@
       { cap: 'انتظر بضع ثوانٍ حتى يكتمل التثبيت، ثم اضغط «فتح».', html: `
           <div class="vbox vcenter" style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="vok">✓</div><b>تم تثبيت التطبيق</b>
             <div class="vrow" style="margin-top:16px"><span class="vbtn s">تم</span><span class="vbtn g" data-tap>فتح</span></div></div>` },
-      { cap: 'أنشئ حسابك أو ادخل كضيف، ثم أدخل مفتاح التفعيل… وابدأ التعلّم! 🎉', html: `
+      { cap: 'أنشئ حسابك أو ادخل بصفة ضيف، ثم أدخل مفتاح التفعيل… وابدأ التعلّم! 🎉', html: `
           <div class="vcenter" style="margin-top:20px"><img class="vicon" src="${icon}" alt=""><b style="color:#fff;font-size:18px" class="en">6 Levels</b></div>
           <div class="vbox" style="margin-top:14px">مفتاح التفعيل<div class="vbar" style="margin-top:6px;background:#111;color:#ccc">XXXX-XXXX-XXXX</div></div>
           <span class="vbtn" data-tap>تفعيل</span>` },

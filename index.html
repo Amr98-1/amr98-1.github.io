@@ -300,12 +300,12 @@ footer{padding:40px 0 30px}
 .bst h3{font:700 19px var(--disp);margin-bottom:6px}
 .bst p{font-size:14.5px;color:var(--t2)}
 .paym{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px 0 30px}
-.pm{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:10px 18px;font-size:15px;background:rgba(255,255,255,.04);color:var(--t2)}
+.pm{position:relative;display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:10px 18px;font-size:15px;background:rgba(255,255,255,.04);color:var(--t2)}
 .pm svg{width:20px;height:20px;color:var(--amber)}
 .pm em{font-style:normal;font-size:11.5px;color:var(--ink);background:var(--amber);border-radius:99px;padding:1px 8px;font-weight:600}
 .buybtn{opacity:.55;cursor:not-allowed;pointer-events:none}
 .buynote{margin-top:16px;font-size:15px;color:var(--amber)}
-@media (max-width:900px){.bsteps{grid-template-columns:1fr}.buy{padding:46px 22px}}
+@media (max-width:900px){.bsteps{grid-template-columns:1fr}.buy{padding:46px 22px}.paym{flex-direction:column;align-items:stretch;gap:10px}.pm{justify-content:flex-start;border-radius:18px;padding:12px 16px}.pm em{margin-inline-start:auto}}
 </style>
 <link rel="stylesheet" href="assets/cursor.css">
 </head>
@@ -330,19 +330,19 @@ footer{padding:40px 0 30px}
   <div class="txt">
     <div class="chip glass"><b>6,000</b>جملة على ستة مستويات · من A1 إلى C2</div>
     <h1 class="hl">جملةً بعد جملة<span>حتى تُتقن.</span></h1>
-    <p class="sm">ستة مستويات، ستة آلاف جملة، ونطق أمريكي طبيعي لكل كلمة. اضغط أي كلمة لتفهمها، واضغط مطوّلًا لترى شرح الجملة كاملًا.</p>
+    <p class="sm">ستة مستويات، ستة آلاف جملة، ونطق أمريكي طبيعي لكل كلمة. اضغط على أي كلمة لتعرف معناها، واضغط مطوّلًا على الجملة لترى شرحها كاملًا.</p>
     <div class="ctas"><a href="#download" class="go">ابدأ الآن<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a><a href="#try" class="ghost rim">جرّب الشرح بنفسك</a></div>
   </div>
-</div><div class="cue"><i></i>انزل</div></section>
+</div><div class="cue"><i></i>مرّر للأسفل</div></section>
 
 <!-- ============ demo ============ -->
 <section id="try" class="demo" data-gem="demo"><div class="wrap">
-  <div class="sh"><span class="kick rim">الميزة الأقوى</span><h2>اضغط مطوّلًا…<br><span>وتنكشف الجملة.</span></h2><p>هذا هو التطبيق نفسه، بجمله الحقيقية وصوتها المسجَّل. شاهد، ثم جرّب بيدك.</p></div>
+  <div class="sh"><span class="kick rim">الميزة الأقوى</span><h2>اضغط مطوّلًا…<br><span>فيتّضح لك كل شيء.</span></h2><p>هذا عرض من داخل التطبيق، بجُمَله الحقيقية وأصواتها المسجَّلة. شاهِد العرض، ثم جرّبه بنفسك.</p></div>
   <div class="grid">
     <div class="side-note">
       <div class="tabs glass" id="tabs"></div>
-      <div class="q">كل جملة من الستة آلاف<br>لها <span>شرح كامل</span> بالعربية.</div>
-      <p>الزمن وسببه، وتركيب الجملة قطعةً قطعة، وتنبيه على الخطأ الشائع، وصيغة أخرى لقولها، ومثال مشابه.</p>
+      <div class="q">لكل جملة من الجمل الستة آلاف<br><span>شرحٌ كامل</span> بالعربية.</div>
+      <p>يوضّح الزمن وسبب استخدامه، ويفكّك تركيب الجملة جزءًا جزءًا، وينبّهك إلى الخطأ الشائع، ويعطيك صيغة أخرى لقولها ومثالًا مشابهًا.</p>
     </div>
 
     <div class="phone" id="phone">
@@ -365,9 +365,9 @@ footer{padding:40px 0 30px}
     </div>
 
     <div class="steps">
-      <div class="step glass" data-s="0"><span class="nb">1</span><h3>اضغط على كلمة</h3><p>معناها ودورها في الجملة فوقها مباشرة.</p></div>
-      <div class="step glass" data-s="1"><span class="nb">2</span><h3>اضغط مطوّلًا</h3><p>يصعد شرح الجملة كاملًا من أسفل الشاشة.</p></div>
-      <div class="step glass" data-s="2"><span class="nb">3</span><h3>استمع</h3><p>صوت طبيعي، والكلمة المنطوقة تُضاء أمامك.</p></div>
+      <div class="step glass" data-s="0"><span class="nb">1</span><h3>اضغط على كلمة</h3><p>يظهر معناها ودورها في الجملة فوقها مباشرة.</p></div>
+      <div class="step glass" data-s="1"><span class="nb">2</span><h3>اضغط مطوّلًا</h3><p>يظهر شرح الجملة كاملًا من أسفل الشاشة.</p></div>
+      <div class="step glass" data-s="2"><span class="nb">3</span><h3>استمع</h3><p>صوت طبيعي، وتُضاء كل كلمة لحظة نطقها.</p></div>
       <button class="replay" id="replay"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-5l2 2M20 4v4h-4M20 13a8 8 0 0 1-14 5l-2-2M4 20v-4h4"/></svg>شاهد العرض مرة أخرى</button>
     </div>
   </div>
@@ -380,7 +380,7 @@ footer{padding:40px 0 30px}
     <div class="lvc glass" style="--c:#6E2700;--d:#3a1400"><span class="glow"></span><div class="hx">A1</div><div class="nm">مبتدئ</div><div class="rg">0001 – 1000</div><p class="d">التعريف بالنفس، والحياة اليومية، والجمل الأساسية.</p><div class="say">Hello, my name is Sara.<small>مرحبًا، اسمي سارة.</small></div></div>
     <div class="lvc glass" style="--c:#A93E05;--d:#5a1f00"><span class="glow"></span><div class="hx">A2</div><div class="nm">أساسي</div><div class="rg">1001 – 2000</div><p class="d">الماضي والمستقبل، والتسوّق، والسفر، ووصف الأشياء.</p><div class="say">I was watching TV at eight o'clock last night.<small>كنتُ أشاهد التلفاز في الساعة الثامنة مساء أمس.</small></div></div>
     <div class="lvc glass" style="--c:#E2580B;--d:#7a2e00"><span class="glow"></span><div class="hx">B1</div><div class="nm">متوسط</div><div class="rg">2001 – 3000</div><p class="d">التعبير عن الرأي، وسرد القصص، ومواقف العمل.</p><div class="say">I have been learning English for two years.<small>أتعلّم الإنجليزية منذ سنتين.</small></div></div>
-    <div class="lvc glass" style="--c:#FF7A1A;--d:#a93e05"><span class="glow"></span><div class="hx">B2</div><div class="nm">فوق المتوسط</div><div class="rg">3001 – 4000</div><p class="d">النقاش، والأفكار المجرّدة، والتراكيب المركّبة.</p><div class="say">You must have been tired after such a long journey.<small>لا بد أنك كنتَ متعبًا بعد رحلة طويلة كهذه.</small></div></div>
+    <div class="lvc glass" style="--c:#FF7A1A;--d:#a93e05"><span class="glow"></span><div class="hx">B2</div><div class="nm">فوق المتوسط</div><div class="rg">3001 – 4000</div><p class="d">النقاش، والأفكار المجرّدة، والتراكيب المعقّدة.</p><div class="say">You must have been tired after such a long journey.<small>لا بد أنك كنتَ متعبًا بعد رحلة طويلة كهذه.</small></div></div>
     <div class="lvc glass" style="--c:#FFA04A;--d:#e2580b"><span class="glow"></span><div class="hx">C1</div><div class="nm">متقدّم</div><div class="rg">4001 – 5000</div><p class="d">اللغة الأكاديمية والمهنية، والتعبير الدقيق.</p><div class="say">Had I known about the problem, I would have called you sooner.<small>لو كنتُ علمتُ بالمشكلة، لاتصلتُ بك في وقت أبكر.</small></div></div>
     <div class="lvc glass" style="--c:#FFC27A;--d:#ff7a1a"><span class="glow"></span><div class="hx">C2</div><div class="nm">متمكّن</div><div class="rg">5001 – 6000</div><p class="d">الأساليب الرفيعة والتعابير الاصطلاحية.</p><div class="say">I was about to call you when you walked in.<small>كنتُ على وشك الاتصال بك حين دخلتَ.</small></div></div>
   </div>
@@ -392,7 +392,7 @@ footer{padding:40px 0 30px}
   <div class="box glass rv">
     <div class="big" id="cnt">6,000</div>
     <p>جملة، راجعناها وترجمناها وشرحناها واحدةً واحدة.</p>
-    <div class="row"><div><b>كل كلمة</b>مترجمة ومعروف دورها</div><div><b>كل جملة</b>بصوت مسجَّل واضح</div><div><b>كل مئة جملة</b>اختبار قصير</div></div>
+    <div class="row"><div><b>كل كلمة</b>مترجمة مع بيان دورها</div><div><b>كل جملة</b>بصوت مسجَّل واضح</div><div><b>كل مئة جملة</b>يتبعها اختبار قصير</div></div>
   </div>
 </div></section>
 
@@ -400,11 +400,11 @@ footer{padding:40px 0 30px}
 <section id="inside" data-gem="feats"><div class="wrap">
   <div class="sh"><span class="kick rim">المميزات</span><h2>كل ما تحتاجه <span>لتتقن الجملة.</span></h2></div>
   <div class="feats">
-    <div class="ft glass w3 rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3 2.6 5.6 5.5 7M10 5c-.7 3.4-3 6.4-6 8M13 21l4-9 4 9M14.4 18h5.2"/></svg></div><h3>المترجم الفوري</h3><p>تكلّم بالعربية أو بالإنجليزية، والترجمة وشرحها جاهزان لحظة أن ترفع إصبعك.</p></div>
+    <div class="ft glass w3 rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3 2.6 5.6 5.5 7M10 5c-.7 3.4-3 6.4-6 8M13 21l4-9 4 9M14.4 18h5.2"/></svg></div><h3>المترجم الفوري</h3><p>تكلّم بالعربية أو بالإنجليزية، فتجد الترجمة وشرحها جاهزين لحظة رفع إصبعك.</p></div>
     <div class="ft glass w3 rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-5l2 2M20 4v4h-4M20 13a8 8 0 0 1-14 5l-2-2M4 20v-4h4"/></svg></div><h3>«ذكّرني»</h3><p>الجمل الصعبة تعود إليك بعد يوم، ثم ثلاثة أيام، ثم أسبوع، ثم شهر، حتى تثبت.</p></div>
-    <div class="ft glass rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></div><h3>اختبار كل مئة جملة</h3><p>يتأكّد من فهمك قبل أن تنتقل.</p></div>
-    <div class="ft glass rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M9 12h6"/></svg></div><h3>اختبار تحديد المستوى</h3><p>ابدأ من حيث تقف، لا من الصفر.</p></div>
-    <div class="ft glass rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 9.6 4.7 4.7 0 0 1 18.3 19z"/></svg></div><h3>تقدّمك لا يضيع</h3><p>محفوظ ومرتبط بمفتاحك على أي جهاز.</p></div>
+    <div class="ft glass rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></svg></div><h3>اختبار كل مئة جملة</h3><p>يتأكّد من فهمك قبل أن تنتقل إلى ما بعدها.</p></div>
+    <div class="ft glass rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M9 12h6"/></svg></div><h3>اختبار تحديد المستوى</h3><p>ابدأ من مستواك الحقيقي، لا من الصفر.</p></div>
+    <div class="ft glass rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 9.6 4.7 4.7 0 0 1 18.3 19z"/></svg></div><h3>تقدّمك لا يضيع</h3><p>محفوظ على خوادمنا ومرتبط بمفتاحك.</p></div>
   </div>
 </div></section>
 
@@ -427,11 +427,11 @@ footer{padding:40px 0 30px}
   <div class="buy glass rv">
     <span class="kick rim">شراء المفتاح</span>
     <h2 style="margin-top:20px">مفتاح واحد <span>يفتح المستويات الستة.</span></h2>
-    <p>مفتاح التفعيل هو كود تُدخله في التطبيق مرة واحدة، فتُفتح لك كل المستويات طوال مدة اشتراكك، على أندرويد أو الآيفون أو المتصفح.</p>
+    <p>مفتاح التفعيل رمزٌ تُدخله في التطبيق مرة واحدة، فتُفتح لك كل المستويات طوال مدة اشتراكك، على أندرويد أو الآيفون أو المتصفح.</p>
     <div class="bsteps">
       <div class="bst rim"><span class="n">1</span><h3>اختر اشتراكك</h3><p>حدّد المدة التي تناسبك.</p></div>
       <div class="bst rim"><span class="n">2</span><h3>ادفع بالطريقة التي تفضّلها</h3><p>بطاقة بنكية أو محفظة إلكترونية أو تحويل فوري.</p></div>
-      <div class="bst rim"><span class="n">3</span><h3>استلم الكود وفعّله</h3><p>يصلك المفتاح، فتُدخله في التطبيق وتبدأ مباشرةً.</p></div>
+      <div class="bst rim"><span class="n">3</span><h3>استلم المفتاح وفعّله</h3><p>يصلك المفتاح، فتُدخله في التطبيق وتبدأ مباشرةً.</p></div>
     </div>
     <div class="paym">
       <span class="pm rim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>البطاقات البنكية<em>قريبًا</em></span>
@@ -439,19 +439,19 @@ footer{padding:40px 0 30px}
       <span class="pm rim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>التحويل الفوري<em>قريبًا</em></span>
     </div>
     <span class="go buybtn" aria-disabled="true">شراء المفتاح · قريبًا<i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></span>
-    <div class="buynote">سيتم إضافة طرق الدفع قريبًا.</div>
+    <div class="buynote">ستُضاف طرق الدفع قريبًا.</div>
   </div>
 </div></section>
 
 <!-- ============ faq ============ -->
 <section id="faq" data-gem="faq" style="padding-top:40px"><div class="wrap">
-  <div class="sh"><span class="kick rim">أسئلة شائعة</span><h2>قد <span>تسأل.</span></h2></div>
+  <div class="sh"><span class="kick rim">أسئلة شائعة</span><h2>ما قد <span>تسأل عنه.</span></h2></div>
   <div class="faq">
     <details class="glass" open><summary>هل تثبيت التطبيق من خارج المتجر آمن؟</summary><p>نعم. الملف صادر عنّا مباشرةً وموقَّع بتوقيعنا الرسمي، ولا يطلب الوصول إلى صورك أو جهات اتصالك. يطلب منك أندرويد السماح بالتثبيت مرة واحدة فقط لأن التطبيق لم يُحمَّل من متجر Google Play.</p></details>
-    <details class="glass"><summary>كيف أحصل على مفتاح التفعيل؟</summary><p>سيُتاح شراء مفتاح التفعيل من هذا الموقع مباشرةً قريبًا بأكثر من وسيلة دفع. ويُفعَّل المفتاح على جهاز واحد طوال مدة اشتراكك.</p></details>
-    <details class="glass"><summary>من أي مستوى أبدأ؟</summary><p>خذ اختبار تحديد المستوى داخل التطبيق، وسيقترح عليك المستوى المناسب. وإن كنت تبدأ من الصفر، فالمستوى الأول لا يفترض أي معرفة سابقة.</p></details>
+    <details class="glass"><summary>كيف أحصل على مفتاح التفعيل؟</summary><p>سيُتاح قريبًا شراء مفتاح التفعيل من هذا الموقع مباشرةً بأكثر من وسيلة دفع. ويُفعَّل المفتاح على جهاز واحد طوال مدة اشتراكك.</p></details>
+    <details class="glass"><summary>من أي مستوى أبدأ؟</summary><p>أجرِ اختبار تحديد المستوى داخل التطبيق، وسيضعك في المستوى المناسب لك. وإن كنت تبدأ من الصفر، فالمستوى الأول لا يفترض أي معرفة سابقة.</p></details>
     <details class="glass"><summary>هل أفقد تقدّمي إذا حذفت التطبيق؟</summary><p>لا. تقدّمك محفوظ على خوادمنا ومرتبط بمفتاحك، فإذا أعدت التثبيت وجدت كل شيء كما تركته.</p></details>
-    <details class="glass"><summary>هل يعمل التطبيق دون إنترنت؟</summary><p>يحتاج إلى الإنترنت ليحمّل الجمل ويحفظ تقدّمك، ويمكنك مراجعة ما حمّلته مؤخرًا دون اتصال.</p></details>
+    <details class="glass"><summary>هل يعمل التطبيق دون إنترنت؟</summary><p>يحتاج إلى الإنترنت لتحميل الجمل وحفظ تقدّمك، ويمكنك مراجعة ما حمّلته مؤخرًا دون اتصال.</p></details>
   </div>
 </div></section>
 
@@ -633,7 +633,7 @@ const S = [
    ALT:['Hi, I\'m Sara.','أهلًا، أنا سارة.'], EX:['Hello, my name is Omar.','مرحبًا، اسمي عمر.'] },
  { lv:'B2', no:1, audio:'v/156cdf561652d4b8.mp3', t:[[100,0],[311,4],[561,9],[679,14],[850,19],[1324,25],[1639,31],[1850,36],[1929,38],[2218,43]],
    en:'You must have been tired after such a long journey.', ar:'لا بد أنك كنتَ متعبًا بعد رحلة طويلة كهذه.', topic:'الاستنتاج في الماضي',
-   w:[['أنتَ','الفاعل'],['لا بد','فعل ناقص للاستنتاج المؤكد'],['(قد)','جزء من must have'],['كنتَ','التصريف الثالث من be'],['متعبًا','صفة'],['بعد','ظرف زمان'],['كهذه','أداة توكيد قبل الاسم'],['(نكرة)','أداة تنكير'],['طويلة','صفة'],['رحلة','اسم مجرور']],
+   w:[['أنتَ','الفاعل'],['لا بد','فعل مساعد للاستنتاج المؤكد'],['(قد)','جزء من must have'],['كنتَ','التصريف الثالث من be'],['متعبًا','صفة'],['بعد','ظرف زمان'],['كهذه','أداة تفيد التعظيم قبل الاسم'],['(نكرة)','أداة تنكير'],['طويلة','صفة'],['رحلة','اسم مجرور']],
    T:'must have + التصريف الثالث (استنتاج عن الماضي)', Y:'نستنتج بثقة شبه تامة حالةً كانت في الماضي اعتمادًا على دليل واضح.',
    S:['You','must have','been','صفة','after','such a','صفة','اسم'], key:[1,2], demo:[1,4],
    N:'must have done = لا بد أنه فعل (استنتاج)، وليست بمعنى «كان يجب عليه أن يفعل».',
@@ -641,10 +641,10 @@ const S = [
  { lv:'C1', no:1, audio:'v/49aa430043ea2492.mp3', t:[[100,0],[363,4],[429,6],[718,12],[929,18],[1034,22],[1824,31],[1876,33],[2034,39],[2153,44],[2416,51],[2534,55]],
    en:'Had I known about the problem, I would have called you sooner.', ar:'لو كنتُ علمتُ بالمشكلة، لاتصلتُ بك في وقت أبكر.', topic:'قلب الشرط',
    w:[['لو كنتُ','فعل مساعد مقدَّم بدل if'],['(أنا)','الفاعل'],['علمتُ','التصريف الثالث من know'],['بـ','حرف جر'],['الـ','أداة تعريف'],['مشكلة','اسم مجرور'],['(أنا)','الفاعل'],['لـ','فعل مساعد للشرط'],['(قد)','فعل مساعد'],['اتصلتُ بـ','التصريف الثالث من call'],['ك','مفعول به، ضمير'],['في وقت أبكر','ظرف مقارنة']],
-   T:'قلب الشرط الثالث: Had + الفاعل + التصريف الثالث', Y:'صيغة رسمية للشرط الثالث بدون if.',
+   T:'قلب الشرط الثالث: Had + الفاعل + التصريف الثالث', Y:'صيغة رسمية للشرط الثالث من دون if.',
    S:['Had','الفاعل','التصريف الثالث','would have','التصريف الثالث'], key:[0,3], demo:[0,11],
    N:'= If I had known about the problem… نحذف if ونقدّم had على الفاعل.',
-   ALT:['If I\'d known about the problem, I\'d have phoned you earlier.','لو عرفتُ بالمشكلة، لاتصلتُ بك مبكرًا.'], EX:['Had she asked, I would have helped.','لو طلبت، لساعدتُها.'] }
+   ALT:['If I\'d known about the problem, I\'d have phoned you earlier.','لو عرفتُ بالمشكلة، لاتصلتُ بك مبكرًا.'], EX:['Had she asked, I would have helped.','لو طلبَتْ مني، لساعدتُها.'] }
 ];
 let cur = 1, words = [], audio = null, sheetOpen = false;
 
