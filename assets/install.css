@@ -1,5 +1,5 @@
 /* install guide modal: Android / iPhone walkthrough (used by site.js) */
-.modal{--surface:#17120F;--surface2:#261D17;--line:rgba(255,200,160,.18);--text2:rgba(247,240,233,.64);--ember:#FF7A1A;--ember2:#FFB067;--mastered:#3FCF8E;color:#F7F0E9;font-family:'IBM Plex Sans Arabic',sans-serif}
+.modal{--surface:#17120F;--surface2:#261D17;--line:rgba(255,200,160,.18);--text2:rgba(247,240,233,.64);--ember:#FF7A1A;--ember2:#FFB067;--mastered:#3FCF8E;color:#F7F0E9;font-family:'Almarai',sans-serif}
 /* ===== install guide modal  ===== */
 .modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fade .25s}
 .modal[hidden]{display:none}
@@ -12,7 +12,7 @@
 .vphone{margin:18px auto 0;width:220px;height:360px;border-radius:30px;background:#151517;border:6px solid #2a2a2e;position:relative;overflow:hidden}
 .vscene{position:absolute;inset:0;padding:16px 12px;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .45s}
 .vscene.on{opacity:1}
-.vbar{height:22px;border-radius:8px;background:#2a2a2e;font:500 11px Inter;color:#aaa;display:flex;align-items:center;padding:0 8px;direction:ltr}
+.vbar{height:22px;border-radius:8px;background:#2a2a2e;font:500 11px Lexend;color:#aaa;display:flex;align-items:center;padding:0 8px;direction:ltr}
 .vbox{background:#222226;border-radius:14px;padding:12px;font-size:12.5px;color:#ddd;line-height:1.7}
 .vbox b{color:#fff}
 .vbtn{display:block;text-align:center;padding:9px;border-radius:10px;background:var(--ember);color:#1a0a00;font-weight:700;font-size:13px}
@@ -34,7 +34,7 @@
 .vctrl button{width:36px;height:36px;border-radius:50%;border:0;background:#222;color:#fff;cursor:pointer;font-size:13px;flex:none}
 .vprog{flex:1;height:4px;background:#333;border-radius:4px;overflow:hidden;direction:ltr}
 .vprog i{display:block;height:100%;width:0;background:var(--ember)}
-.vtime{font:500 12px Inter;color:#999;flex:none;direction:ltr}
+.vtime{font:500 12px Lexend;color:#999;flex:none;direction:ltr}
 .vok{width:54px;height:54px;margin:40px auto 10px;border-radius:50%;background:var(--mastered);display:grid;place-items:center;color:#fff;font-size:28px}
 
 .modal .en,.modal .vcenter b{direction:ltr;unicode-bidi:isolate}

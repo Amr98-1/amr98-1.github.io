@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
   --bg:#0a0a0c; --s1:#141418; --s2:#1b1b21; --s3:#24242b; --line:#2a2a31;
@@ -48,7 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- layout ---------- */
 .shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh;position:relative;z-index:1}
-aside{position:sticky;top:0;height:100vh;border-inline-end:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;background:rgba(12,12,15,.6);backdrop-filter:blur(8px)}
+aside{position:sticky;top:0;height:100vh;border-inline-end:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;background:#0c0c0f}
 .brand{display:flex;align-items:center;gap:12px;padding:6px 8px 24px}
 .brand b{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--t3);font-size:11px;margin-top:3px}
 .nav{display:flex;flex-direction:column;gap:3px}
@@ -504,18 +503,30 @@ $('#ecode').onkeydown=e=>{if(e.key==='Enter')$('#ebtn').click()};
 $('#mcode').onkeydown=e=>{if(e.key==='Enter')$('#mbtn').click()};
 
 // ================= tabs =================
+function debounce(f,ms=180){let t;return()=>{clearTimeout(t);t=setTimeout(f,ms);};}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+const SEEN={};
 function show(tab){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==tab);
-  ({dash:loadDash,keys:loadKeys,users:loadUsers,content:loadContent,api:loadApi,settings:loadSettings})[tab]();
+  // A tab opened again within 20 s keeps what it already shows (no new download).
+  const now=Date.now();
+  if(tab==='api'||!(now-(SEEN[tab]||0)<20000)){ SEEN[tab]=now;
+    ({dash:loadDash,keys:loadKeys,users:loadUsers,content:loadContent,api:loadApi,settings:loadSettings})[tab](); }
   window.scrollTo({top:0});
 }
 
 // ================= dashboard =================
-Chart.defaults.font.family='Almarai'; Chart.defaults.color='#9a968f'; Chart.defaults.borderColor='#26262a';
+// Chart.js (200 KB) loads only when the first chart is drawn, so the panel opens faster.
+let chartLib=null;
+function loadChartLib(){
+  return chartLib||(chartLib=new Promise((ok,no)=>{const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    sc.onload=()=>{Chart.defaults.font.family='Almarai'; Chart.defaults.color='#9a968f'; Chart.defaults.borderColor='#26262a'; ok();};
+    sc.onerror=()=>{chartLib=null; no();}; document.head.appendChild(sc);}));
+}
 const CH={};
-function chart(id,cfg){ CH[id]?.destroy(); CH[id]=new Chart($('#'+id),cfg); }
+async function chart(id,cfg){ try{await loadChartLib();}catch(e){return;} CH[id]?.destroy(); CH[id]=new Chart($('#'+id),cfg); }
 async function loadDash(){
   $('#dashDate').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const [{data:keys},{data:users}] = await Promise.all([db.from('license_keys').select('*'), db.rpc('admin_users')]);
@@ -602,7 +613,7 @@ async function bulkSetStatus(status){
   const {error}=await db.from('license_keys').update({status}).in('id',[...SEL]);
   toast(error?error.message:`أُوقف ${n} مفتاح`); if(!error) SEL.clear(); loadKeys();
 }
-$('#kq').oninput=renderKeys; $('#kf').onchange=renderKeys;
+$('#kq').oninput=debounce(renderKeys); $('#kf').onchange=renderKeys;
 $('#kgen').onclick=async()=>{
   const {data,error}=await db.rpc('admin_create_keys',{p_count:+$('#kcount').value,p_days:+$('#kdays').value,p_price:+$('#kprice').value,p_note:$('#knote').value});
   if(error) return toast(error.message);
@@ -786,7 +797,7 @@ function renderUsers(){
     return h;
   }).join(''):'<tr><td colspan="16" class="empty">لا يوجد مستخدمون مطابقون</td></tr>')+'</tbody>';
 }
-$('#uq').oninput=renderUsers;
+$('#uq').oninput=debounce(renderUsers);
 
 // ================= content =================
 async function loadContent(){
