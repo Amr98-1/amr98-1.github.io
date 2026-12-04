@@ -55328,7 +55328,7 @@ b7=b7.b==="ar"?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u
 s.push(A.bt(A.Ze(A.D(b7,a3,a3,a3,a3,a3,A.ai(a3,a3,B.Z.a7(0.85),a3,a3,a3,a3,a3,a3,a3,a3,13,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),new A.axE(b9),a3),a3,a3))
 s.push(B.aR)
 b7=A.a3("app_version",a3)
-s.push(A.bt(A.D(b7+" 1.0.6 \xb7 20",a3,a3,a3,a3,a3,A.ai(a3,a3,A.u($.y?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
+s.push(A.bt(A.D(b7+" 1.0.6 \xb7 21",a3,a3,a3,a3,a3,A.ai(a3,a3,A.u($.y?a8:a7),a3,a3,a3,a3,a3,a3,a3,a3,12,a3,a3,a3,a3,a3,!0,a3,a3,a3,a3,a3,a3,a3,a3),a3,a3),a3,a3))
 return A.hK(s,a3,B.dZ,!1)},
 $S:378}
 A.axw.prototype={
@@ -56148,7 +56148,7 @@ return this.dy.bt(s,new A.aQ_(this,a,s))},
 V8(){var s,r=this.k2
 if(r==null)r=null
 else{s=$.a4().b==="ar"
-if(r.a)r=s?"\u0648\u0635\u0644\u062a\u064e \u0625\u0644\u0649 \u0627\u0644\u062d\u062f\u0651 \u0627\u0644\u0623\u0642\u0635\u0649 \u0627\u0644\u064a\u0648\u0645\u064a \u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0641\u0648\u0631\u064a\u0629. \u064a\u0645\u0643\u0646\u0643 \u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0647\u0627 \u0645\u062c\u062f\u062f\u064b\u0627 \u063a\u062f\u064b\u0627.":"You've reached today's maximum for the instant translator. You can use it again tomorrow."
+if(r.a)r=s?"\u0648\u0635\u0644\u062a\u064e \u0625\u0644\u0649 \u0627\u0644\u062d\u062f\u0651 \u0627\u0644\u0623\u0642\u0635\u0649 \u0627\u0644\u0634\u0647\u0631\u064a \u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0641\u0648\u0631\u064a\u0629. \u064a\u062a\u062c\u062f\u0651\u062f \u0627\u0644\u062d\u062f\u0651 \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627 \u0645\u0639 \u0628\u062f\u0627\u064a\u0629 \u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u0642\u0627\u062f\u0645.":"You've reached this month's maximum for the instant translator. It renews automatically at the start of next month."
 else r=s?"\u0627\u0644\u0645\u062a\u0631\u062c\u0645 \u0645\u062a\u0627\u062d \u0644\u0644\u0645\u0634\u062a\u0631\u0643\u064a\u0646 \u0641\u0642\u0637. \u0641\u0639\u0651\u0644 \u0627\u0634\u062a\u0631\u0627\u0643\u0643 \u062b\u0645 \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.":"The translator is for subscribers only. Activate your key and try again."}if(r==null)r=$.a4().b==="ar"?"\u062a\u0639\u0630\u0651\u0631\u062a \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0622\u0646. \u0627\u0636\u063a\u0637 \u0645\u0637\u0648\u0651\u0644\u064b\u0627 \u0648\u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.":"Translation failed. Press and hold to try again."
 return r},
 te(){var s=0,r=A.p(t.H),q,p=2,o=[],n=this,m,l,k,j,i,h
@@ -56378,7 +56378,7 @@ agc(a,b){return this.U_(!1,a,b)}}
 A.aPQ.prototype={
 $0(){var s=this.a,r=this.b,q=A.is(r.h(0,"cap"))
 q=q==null?null:B.e.d1(q)
-s.k1=q==null?20:q
+s.k1=q==null?600:q
 r=A.is(r.h(0,"used"))
 r=r==null?null:B.e.d1(r)
 if(r==null)r=0
@@ -56594,15 +56594,15 @@ A.a9I.prototype={
 H(a){var s=null,r=this.d,q=this.c,p=B.f.bd(r-q,0,r),o=r===0?1:q/r
 return new A.aP(B.u_,A.uF(new A.aQo(this,p,p===0),s,B.af,B.T_,s,new A.aC(s,o,t.Y),t.i),s)}}
 A.aQo.prototype={
-$3(a,b,c){var s,r,q,p=null,o=A.b0(22),n=A.b0(21),m=this.c,l=A.cs(A.de(A.bt(A.D(""+this.b,p,p,p,p,p,A.bw(14.5,m?B.dT:B.cV,1,B.R),p,p),p,p),p,p,new A.a52(b,p),B.H),44,44),k=this.a,j=k.e,i=j?"\u062d\u062f\u0651 \u0627\u0633\u062a\u0647\u0644\u0627\u0643 \u0627\u0644\u064a\u0648\u0645":"Today's usage limit",h=t.p
+$3(a,b,c){var s,r,q,p=null,o=A.b0(22),n=A.b0(21),m=this.c,l=A.cs(A.de(A.bt(A.D(""+this.b,p,p,p,p,p,A.bw(14.5,m?B.dT:B.cV,1,B.R),p,p),p,p),p,p,new A.a52(b,p),B.H),44,44),k=this.a,j=k.e,i=j?"\u062d\u062f\u0651 \u0627\u0633\u062a\u0647\u0644\u0627\u0643 \u0627\u0644\u0634\u0647\u0631":"This month's usage limit",h=t.p
 k=A.aR(A.b([A.bU(A.D(i,p,p,p,p,p,j?A.di(12.5,B.jo,1.3,B.R):A.bw(12.5,B.jo,1.3,B.T),p,p),1),A.ew(A.azS(A.d9(A.b([A.d9(p,p,p,p,p,p,p,p,p,A.bw(13,B.cV,1.3,B.R),""+k.c),A.d9(p,p,p,p,p,p,p,p,p,A.bw(13,B.dT,1.3,B.q)," / "+k.d)],t.VO),p,p,p,p,p,p,p,p,p,p),p,p,p),B.i)],h),B.p,p,B.k,B.n)
 i=A.b0(3)
 s=B.e.bd(b,0,1)
 r=A.b0(3)
 q=j?B.cd:B.ce
 i=A.bi(p,A.aV0(B.j7,A.bi(p,p,B.t,p,p,new A.aD(p,p,p,r,p,new A.cr(q,j?B.ce:B.cd,B.I,B.XL,p,p),B.v),p,p,p,p,p,p,p),p,s),B.t,p,p,new A.aD(B.QU,p,p,i,p,p,B.v),p,6,p,p,p,p,p)
-if(m)m=j?"\u0627\u0643\u062a\u0645\u0644 \u062d\u062f\u0651 \u0627\u0644\u064a\u0648\u0645 \xb7 \u064a\u062a\u062c\u062f\u0651\u062f \u063a\u062f\u064b\u0627":"Today's limit is used up \xb7 renews tomorrow"
-else m=j?"\u062c\u0645\u0644\u0629 \u0645\u0633\u062a\u062e\u062f\u0645\u0629 \u0645\u0646 \u062d\u062f\u0651 \u0627\u0644\u064a\u0648\u0645":"sentences used of today's limit"
+if(m)m=j?"\u0627\u0643\u062a\u0645\u0644 \u062d\u062f\u0651 \u0627\u0644\u0634\u0647\u0631 \xb7 \u064a\u062a\u062c\u062f\u0651\u062f \u0623\u0648\u0644 \u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u0642\u0627\u062f\u0645":"This month's limit is used up \xb7 renews on the 1st"
+else m=j?"\u062c\u0645\u0644\u0629 \u0645\u0633\u062a\u062e\u062f\u0645\u0629 \xb7 \u064a\u062a\u062c\u062f\u0651\u062f \u0627\u0644\u062d\u062f\u0651 \u0623\u0648\u0644 \u0643\u0644 \u0634\u0647\u0631":"sentences used \xb7 renews on the 1st of each month"
 return A.bi(p,A.bi(p,A.aR(A.b([l,B.bY,A.bU(A.aX(A.b([k,B.b1,i,B.cm,A.D(m,p,p,p,p,p,j?A.di(11,B.dT,1.3,B.q):A.bw(11,B.dT,1.3,B.q),p,p)],h),B.cr,B.k,B.ad),1)],h),B.p,p,B.k,B.n),B.t,p,p,new A.aD(B.hK,p,p,n,p,B.W8,B.v),p,p,p,B.jR,p,p,p),B.t,p,p,new A.aD(p,p,p,o,p,B.Wd,B.v),p,p,p,B.tY,p,p,p)},
 $S:220}
 A.a52.prototype={
@@ -57110,7 +57110,7 @@ q.ry=!0
 s=$.cE().b
 s===$&&A.a()
 r=t.z
-s.nx("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 20 \xb7 web"],t.N,r),r).k6(new A.acx(q))},
+s.nx("report_device",A.W(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 21 \xb7 web"],t.N,r),r).k6(new A.acx(q))},
 DJ(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$DJ=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cE().b
