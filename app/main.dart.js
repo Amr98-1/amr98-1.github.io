@@ -56492,7 +56492,7 @@ n=m?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u0647\u0627\
 k.push(A.bo(A.ZE(A.D(n,q,q,q,q,q,A.as(q,q,B.Q.T(0.8),q,q,q,q,q,q,q,q,12.5,q,q,q,q,q,!0,q,q,q,q,q,q,q,q),q,q),new A.ayc(a),q),q,q))
 k.push(B.ap)
 n=A.fC(B.Vw,0.6)
-k.push(A.bo(A.aU(A.b([n,B.cq,A.D("6 Levels \xb7 1.0.6 \xb7 31",q,q,q,q,q,A.b0(11,A.r($.x?o:p),1.45,B.p),q,B.i)],l),B.o,B.k,B.m),q,q))
+k.push(A.bo(A.aU(A.b([n,B.cq,A.D("6 Levels \xb7 1.0.6 \xb7 32",q,q,q,q,q,A.b0(11,A.r($.x?o:p),1.45,B.p),q,B.i)],l),B.o,B.k,B.m),q,q))
 return A.hM(k,q,B.V0,!1)},
 $S:589}
 A.ay7.prototype={
@@ -58641,7 +58641,7 @@ q.x2=!0
 s=$.cG().b
 s===$&&A.a()
 r=t.z
-s.ny("report_device",A.X(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 31 \xb7 web"],t.N,r),r).kc(new A.ad7(q))},
+s.ny("report_device",A.X(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 32 \xb7 web"],t.N,r),r).kc(new A.ad7(q))},
 DQ(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$DQ=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cG().b
