@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="6 Levels">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>6 Levels</title>
@@ -36,6 +36,23 @@
       var s = document.getElementById('splash');
       if (s) { s.style.opacity = 0; setTimeout(function () { s.remove(); }, 400); }
     });
+  </script>
+  <!-- iPhone Safari (not yet on the home screen): one-line hint, dismissible -->
+  <div id="iosHint" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#1C1C1F;border:1px solid rgba(255,138,61,.35);color:#F3EFE8;font:14px/1.5 system-ui,sans-serif;direction:rtl">
+    <span style="flex:1">لتشغيله كتطبيق: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span>
+    <button id="iosHintX" aria-label="إغلاق" style="background:none;border:0;color:#9A968F;font-size:18px;padding:4px 6px">✕</button>
+  </div>
+  <script>
+    (function () {
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+      var seen = false; try { seen = localStorage.getItem('ios_hint_off') === '1'; } catch (e) {}
+      if (!ios || standalone || seen) return;
+      var h = document.getElementById('iosHint');
+      setTimeout(function () { h.hidden = false; }, 2500);
+      setTimeout(function () { h.hidden = true; }, 14000);
+      document.getElementById('iosHintX').onclick = function () { h.hidden = true; try { localStorage.setItem('ios_hint_off', '1'); } catch (e) {} };
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
