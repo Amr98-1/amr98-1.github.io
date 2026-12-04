@@ -39,6 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;position:relative}
 
 /* ---------- layer 0: the living gem (canvas) ---------- */
+html.gem-hover,html.gem-hover *{cursor:grab}
+html.gem-drag,html.gem-drag *{cursor:grabbing!important;user-select:none}
 #stage3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
   background:radial-gradient(70% 60% at 80% 0%,#3a1d08,transparent 70%),radial-gradient(60% 60% at 0% 100%,#24130a,transparent 70%),var(--bg)}
 /* layer 1: hairline geometry + sparkles */
@@ -290,6 +292,7 @@ footer{padding:40px 0 30px}
   .cue{display:none}
 }
 </style>
+<link rel="stylesheet" href="assets/cursor.css">
 </head>
 <body>
 
@@ -462,6 +465,9 @@ const SPOTS = {
 };
 const gem = Object.assign({}, SPOTS.hero());
 let spinBoost = 0, lastY = scrollY;
+// hold the gem with the mouse or a finger and turn it in 3D; it keeps turning a little after release
+const drag = {on:false, id:null, rx:0, ry:0, vx:0, vy:0, lx:0, ly:0};
+const gemHit = {x:-1e4, y:-1e4, r:0};
 
 (function scene(){
   const cv = $('stage3d'), ctx = cv.getContext('2d');
@@ -500,7 +506,10 @@ let spinBoost = 0, lastY = scrollY;
     const faces=[{p:top,n:[0,0,1],front:true},{p:bot.slice().reverse(),n:[0,0,-1]}];
     for(let i=0;i<6;i++){const j=(i+1)%6,a=Math.PI/6+i*Math.PI/3+Math.PI/6; faces.push({p:[top[i],top[j],bot[j],bot[i]],n:[Math.cos(a),Math.sin(a),0]})}
     const tt = calm ? 0 : t;
-    const ax=.18+Math.sin(tt*.37+gem.t)*.32, ay=Math.sin(tt*.29+gem.t)*.75+spin, az=Math.sin(tt*.21)*.12+gem.t*.05;
+    if (!drag.on){ drag.ry += drag.vy; drag.rx += drag.vx; drag.vx *= .93; drag.vy *= .95;
+      if (Math.abs(drag.vx) < .002) drag.rx *= .96; }
+    gemHit.x = cx; gemHit.y = cy; gemHit.r = R*1.15;
+    const ax=.18+Math.sin(tt*.37+gem.t)*.32+drag.rx, ay=Math.sin(tt*.29+gem.t)*.75+spin+drag.ry, az=Math.sin(tt*.21)*.12+gem.t*.05;
     const proj = ([x,y,z]) => { const f = (R*5.5)/(R*5.5 - z); return [cx+x*f, cy+y*f]; };
     const fs = faces.map(f=>{const p=f.p.map(v=>rot(v,ax,ay,az));const n=rot(f.n,ax,ay,az);
       return{p,n,z:p.reduce((s,v)=>s+v[2],0)/p.length,front:f.front}}).filter(f=>f.n[2]>-0.02).sort((a,b)=>a.z-b.z);
@@ -536,6 +545,36 @@ let spinBoost = 0, lastY = scrollY;
     if (key !== geoKey){ geoKey = key; const c = $('geoC'); c.setAttribute('cx', gem.x*1440); c.setAttribute('cy', gem.y*900); c.setAttribute('r', 300*gem.s); }
   }
   requestAnimationFrame(frame);
+})();
+
+/* grab the gem: mouse (desktop) or finger (phone) */
+(function grab(){
+  const NO = 'a,button,input,textarea,select,summary,label,.wb,.modal,.tabs,[role=dialog]';
+  const html = document.documentElement;
+  const onGem = (x, y, el, touch) => Math.hypot(x - gemHit.x, y - gemHit.y) < gemHit.r
+    && !(el && el.closest && el.closest(touch ? NO + ',.glass' : NO));
+  function start(x, y, id){ drag.on = true; drag.id = id; drag.lx = x; drag.ly = y; drag.vx = drag.vy = 0; html.classList.add('gem-drag'); }
+  function move(x, y){
+    const dx = x - drag.lx, dy = y - drag.ly; drag.lx = x; drag.ly = y;
+    drag.ry += dx*.012; drag.rx = Math.max(-1.3, Math.min(1.3, drag.rx - dy*.012));
+    drag.vy = drag.vy*.5 + dx*.012*.5; drag.vx = drag.vx*.5 - dy*.012*.5;
+  }
+  function end(){ if (!drag.on) return; drag.on = false; drag.id = null; html.classList.remove('gem-drag');
+    drag.vy = Math.max(-.25, Math.min(.25, drag.vy)); drag.vx = Math.max(-.12, Math.min(.12, drag.vx)); }
+  addEventListener('pointerdown', e => {
+    if (e.button || drag.on || !onGem(e.clientX, e.clientY, e.target, e.pointerType !== 'mouse')) return;
+    if (e.pointerType === 'mouse') e.preventDefault();
+    start(e.clientX, e.clientY, e.pointerId);
+  });
+  addEventListener('pointermove', e => {
+    if (drag.on && e.pointerId === drag.id) { move(e.clientX, e.clientY); return; }
+    if (e.pointerType === 'mouse') html.classList.toggle('gem-hover', onGem(e.clientX, e.clientY, e.target, false));
+  });
+  addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('blur', end);
+  // a finger on the gem turns it instead of scrolling the page
+  addEventListener('touchstart', e => { const t = e.touches[0];
+    if (e.touches.length === 1 && onGem(t.clientX, t.clientY, e.target, true)) e.preventDefault(); }, {passive:false});
+  addEventListener('touchmove', e => { if (drag.on) e.preventDefault(); }, {passive:false});
 })();
 
 /* glide the gem to whichever section fills the screen */
