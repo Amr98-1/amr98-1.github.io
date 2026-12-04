@@ -593,6 +593,7 @@ function renderKeys(){
     <td class="muted">${esc(k.note)}</td>
     <td>
       ${k.status!=='new'&&!k.is_lifetime?`<button class="btn ghost sm" onclick="extendKey('${k.id}')">تمديد</button>`:''}
+      <button class="btn ghost sm" onclick="toggleTranslate('${k.id}')" title="إظهار أو إخفاء الترجمة الفورية لصاحب هذا المفتاح">${k.no_translate?'تشغيل الترجمة':'إيقاف الترجمة'}</button>
       ${k.device_id?`<button class="btn ghost sm" onclick="unbind('${k.id}')">فك الجهاز</button>`:''}
       ${k.status==='suspended'?`<button class="btn ghost sm" onclick="setStatus('${k.id}','${k.activated_at?'active':'new'}')">تفعيل</button>`:`<button class="btn ghost sm red" onclick="setStatus('${k.id}','suspended')">إيقاف</button>`}
       <button class="btn ghost sm red" onclick="delKey('${k.id}')">حذف</button>
@@ -667,6 +668,13 @@ $('#tgen').onclick=async()=>{
   navigator.clipboard?.writeText(codes);
   toast(`أُنشئ ${data.length} كود تجريبي ونُسخ`); loadKeys();
 };
+async function toggleTranslate(id){
+  const k=KEYS.find(x=>x.id===id); if(!k) return;
+  const off=!k.no_translate;
+  if(!confirm(off?'إخفاء الترجمة الفورية عن صاحب هذا المفتاح؟ ستختفي من تطبيقه خلال ثوانٍ.':'إظهار الترجمة الفورية لصاحب هذا المفتاح؟ ستظهر في تطبيقه خلال ثوانٍ.')) return;
+  const {error}=await db.from('license_keys').update({no_translate:off}).eq('id',id);
+  toast(error?error.message:(off?'أُخفيت الترجمة الفورية':'ظهرت الترجمة الفورية')); loadKeys();
+}
 async function extendKey(id){
   const d=prompt('عدد الأيام المضافة؟','30'); if(!d) return;
   const k=KEYS.find(x=>x.id===id);

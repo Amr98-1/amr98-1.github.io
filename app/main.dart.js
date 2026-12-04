@@ -57073,7 +57073,7 @@ n=m?"\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0646\u0647\u0627\
 k.push(A.bp(A.yK(A.B(n,q,q,q,q,q,A.ao(q,q,B.O.R(0.8),q,q,q,q,q,q,q,q,12.5,q,q,q,q,q,!0,q,q,q,q,q,q,q,q),q,q),new A.ayh(a),q),q,q))
 k.push(B.an)
 n=A.fC(B.VB,0.6)
-k.push(A.bp(A.aV(A.b([n,B.cs,A.B("6 Levels \xb7 1.0.6 \xb7 43",q,q,q,q,q,A.b1(11,A.r($.w?o:p),1.45,B.q),q,B.j)],l),B.o,B.k,B.m),q,q))
+k.push(A.bp(A.aV(A.b([n,B.cs,A.B("6 Levels \xb7 1.0.6 \xb7 44",q,q,q,q,q,A.b1(11,A.r($.w?o:p),1.45,B.q),q,B.j)],l),B.o,B.k,B.m),q,q))
 return A.hM(k,q,B.V7,!1)},
 $S:595}
 A.ayc.prototype={
@@ -59050,38 +59050,39 @@ q.ch.a3(0)
 q.aj()
 return A.n(null,r)}})
 return A.o($async$nR,r)},
-u8(){var s=0,r=A.p(t.T),q,p=this,o,n,m,l,k,j
+u8(){var s=0,r=A.p(t.T),q,p=this,o,n,m,l,k,j,i
 var $async$u8=A.q(function(a,b){if(a===1)return A.m(b,r)
-for(;;)switch(s){case 0:k=$.cE().b
-k===$&&A.a()
+for(;;)switch(s){case 0:j=$.cE().b
+j===$&&A.a()
 o=t.N
 n=t.z
-j=A
+i=A
 s=3
-return A.i(k.mu("check_license",A.Y(["p_device",p.c,"p_app","sixlevels"],o,n),t.f),$async$u8)
-case 3:m=j.hL(b,o,n)
+return A.i(j.mu("check_license",A.Y(["p_device",p.c,"p_app","sixlevels"],o,n),t.f),$async$u8)
+case 3:m=i.hL(b,o,n)
 if(J.d(m.h(0,"ok"),!0)){l=A.CN(m.h(0,"expires_at"))
 p.x=J.d(m.h(0,"lifetime"),!0)
-p.y=!J.d(m.h(0,"translate"),!1)
-k=A.iA(m.h(0,"vip_no"))
-p.z=k==null?null:B.e.d3(k)
+k=!J.d(m.h(0,"translate"),!1)
+if(k!==p.y){p.y=k
+p.aj()}j=A.iA(m.h(0,"vip_no"))
+p.z=j==null?null:B.e.d3(j)
 p.Q=m.h(0,"vip_since")==null?null:A.RU(m.h(0,"vip_since"))
 if(!l.j(0,p.r))A.Fe(p.x?null:l)
 p.r=l
-k=m.h(0,"days_left")
-p.w=k==null?0:k
+j=m.h(0,"days_left")
+p.w=j==null?0:j
 p.ry=null
 p.ax=!1
-k=p.a
-k===$&&A.a()
-k.ds("String","cache_license",B.Y.ia(A.Y(["exp",m.h(0,"expires_at"),"lifetime",p.x,"since",m.h(0,"vip_since"),"tr",p.y],o,n),null))
+j=p.a
+j===$&&A.a()
+j.ds("String","cache_license",B.Y.ia(A.Y(["exp",m.h(0,"expires_at"),"lifetime",p.x,"since",m.h(0,"vip_since"),"tr",p.y],o,n),null))
 p.auv()
 p.Z3()
 q=null
 s=1
-break}k=p.a
-k===$&&A.a()
-k.F(0,"cache_license")
+break}j=p.a
+j===$&&A.a()
+j.F(0,"cache_license")
 q=m.h(0,"error")
 s=1
 break
@@ -59233,7 +59234,7 @@ q.xr=!0
 s=$.cE().b
 s===$&&A.a()
 r=t.z
-s.mu("report_device",A.Y(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 43 \xb7 web"],t.N,r),r).jq(new A.ada(q))},
+s.mu("report_device",A.Y(["p_device_name",q.d,"p_app_version","1.0.6 \xb7 44 \xb7 web"],t.N,r),r).jq(new A.ada(q))},
 DU(){var s=0,r=A.p(t.y),q,p=this,o,n,m
 var $async$DU=A.q(function(a,b){if(a===1)return A.m(b,r)
 for(;;)switch(s){case 0:n=$.cE().b
