@@ -291,6 +291,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
           <label class="field">العدد<input id="ccount" type="number" value="1" min="1" max="100" style="width:80px"></label>
           <label class="field">السعر<input id="cprice" type="number" value="0" style="width:100px"></label>
           <label class="field" style="flex:1;min-width:160px">ملاحظة / اسم العميل<input id="cnote"></label>
+          <label class="field" style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;white-space:nowrap"><input id="cnotr" type="checkbox" style="width:18px;height:18px;accent-color:var(--ember)">بدون الترجمة الفورية</label>
           <button class="btn" id="cgen">＋ إنشاء كود مخصص</button>
         </div>
         <p class="muted" id="cpreview" style="margin:10px 0 0"></p>
@@ -375,6 +376,14 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
       <div class="charts2">
         <div class="card"><h3>حسب نوع الطلب — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>النوع</th><th>الطلبات</th><th>توكنز داخل</th><th>توكنز خارج</th><th>التكلفة</th></tr></thead><tbody id="apiKinds"></tbody></table></div></div>
         <div class="card"><h3>أكثر الطلاب استهلاكًا — آخر 30 يومًا</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>الطالب</th><th>جمل هذا الشهر</th><th>جمل 30 يومًا</th><th>تكلفة 30 يومًا</th></tr></thead><tbody id="apiPhones"></tbody></table></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>👥 كل مستخدمي الترجمة الفورية <small class="dim" id="truCount"></small></h3>
+        <div class="toolbar" style="margin-top:8px">
+          <input id="truQ" placeholder="🔍 بحث بالاسم أو البريد أو الهاتف أو المفتاح أو الجهاز أو الدولة">
+          <select id="truSort"><option value="month">الأكثر استهلاكًا هذا الشهر</option><option value="today">الأكثر استهلاكًا اليوم</option><option value="total">الأكثر استهلاكًا منذ البداية</option><option value="last">آخر استخدام</option><option value="limit">وصلوا للحد</option></select>
+        </div>
+        <div class="dim" style="font-size:12px;margin-bottom:8px">اضغط على أي مستخدم لعرض استهلاكه يومًا بيوم (آخر 90 يومًا).</div>
+        <div class="tbl"><table><thead><tr><th>المستخدم</th><th>التواصل</th><th>المفتاح والجهاز</th><th>اليوم</th><th>هذا الشهر</th><th>منذ البداية</th><th>آخر استخدام</th></tr></thead><tbody id="truRows"></tbody></table></div>
       </div>
     </section>
 
@@ -577,7 +586,7 @@ function renderKeys(){
   (rows.length?rows.map(k=>{const s=keyState(k);return `<tr class="${SEL.has(k.id)?'sel':''}">
     <td><input type="checkbox" class="ck" ${SEL.has(k.id)?'checked':''} onchange="toggleSel('${k.id}',this.checked)"></td>
     <td class="code" title="نسخ" onclick="copy('${k.code}')">${k.code}</td>
-    <td><span class="pill p-${s}">${stateName[s]}</span>${k.is_trial?' <span class="pill" style="background:#ff7a1a22;color:var(--ember)">تجريبي</span>':''}${k.is_lifetime?' <span class="pill vippill">♛ VIP</span>':''}</td>
+    <td><span class="pill p-${s}">${stateName[s]}</span>${k.is_trial?' <span class="pill" style="background:#ff7a1a22;color:var(--ember)">تجريبي</span>':''}${k.is_lifetime?' <span class="pill vippill">♛ VIP</span>':''}${k.no_translate?' <span class="pill" style="background:rgba(229,72,77,.14);color:#E5484D">بدون ترجمة</span>':''}</td>
     <td>${k.is_lifetime?'<span class="pill vippill">♾ مدى الحياة</span>':k.duration_minutes?`<span class="pill" style="background:rgba(91,141,239,.15);color:var(--blue)">⏱ ${durText(k.duration_minutes)}</span>`:`${k.duration_days} يوم`}</td><td>${num(k.price)}</td>
     <td class="muted">${esc(k.device_name)||'—'}</td><td>${fmtDate(k.activated_at)}</td><td>${k.is_lifetime&&k.expires_at?'<span style="color:var(--gold)">لا ينتهي</span>':fmtDate(k.expires_at)}</td>
     <td class="muted">${esc(k.note)}</td>
@@ -633,12 +642,13 @@ function updCustomPreview(){ const m=customMinutes(); $('#cpreview').textContent
 ['#cdays','#chours','#cmins'].forEach(id=>$(id).oninput=updCustomPreview); updCustomPreview();
 $('#cgen').onclick=async()=>{
   const m=customMinutes(); if(m<1) return toast('اكتب مدة أكبر من صفر');
-  const {data,error}=await db.rpc('admin_create_custom_keys',{p_count:+$('#ccount').value||1,p_minutes:m,p_price:+$('#cprice').value||0,p_note:$('#cnote').value});
+  const notr=$('#cnotr').checked;
+  const {data,error}=await db.rpc('admin_create_custom_keys',{p_count:+$('#ccount').value||1,p_minutes:m,p_price:+$('#cprice').value||0,p_note:$('#cnote').value,p_no_translate:notr});
   if(error) return toast(error.message);
   const codes=data.map(k=>k.code).join('\n');
   $('#knew').textContent=codes; $('#knewbox').style.display='block';
   navigator.clipboard?.writeText(codes);
-  toast(`أُنشئ ${data.length} كود مدته ${durText(m)} ونُسخ`); loadKeys();
+  toast(`أُنشئ ${data.length} كود مدته ${durText(m)}${notr?' بدون الترجمة الفورية':''} ونُسخ`); loadKeys();
 };
 $('#vgen').onclick=async()=>{
   const {data,error}=await db.rpc('admin_create_lifetime_keys',{p_count:+$('#vcount').value||1,p_price:+$('#vprice').value||0,p_note:$('#vnote').value});
@@ -904,7 +914,46 @@ async function loadApi(){
   if(document.activeElement!==$('#apiMonth')) $('#apiMonth').value=Number(a.month_usd||0);
   if(document.activeElement!==$('#apiSent')) $('#apiSent').value=sc;
   $('#apiCapHint').textContent=`= ${usd(cap,2)} شهريًا لكل طالب. حماية فقط ضد أي استخدام غير طبيعي؛ الطالب العادي يقف عند عدد الجمل قبلها.`;
+  loadTrUsers();
 }
+// Every phone that ever used the translator: account + key + use today / month / all time.
+let truData=[], truOpen=null, truDaysHtml='';
+const fmtTime=d=>d?new Date(d).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—';
+async function loadTrUsers(){
+  const {data,error}=await db.rpc('admin_tr_users'); if(error) return $('#truRows').innerHTML=`<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;
+  truData=data||[]; renderTrUsers();
+}
+function renderTrUsers(){
+  const q=$('#truQ').value.trim().toLowerCase(), s=$('#truSort').value;
+  let rows=truData.filter(u=>!q||[u.full_name,u.email,u.phone,u.code,u.device_name,u.device_id,u.country,u.note].some(v=>String(v||'').toLowerCase().includes(q)));
+  if(s==='limit') rows=rows.filter(u=>u.cap&&Number(u.month_sentences)>=Number(u.cap));
+  const key={month:u=>Number(u.month_sentences),today:u=>Number(u.today_sentences),total:u=>Number(u.total_sentences),last:u=>new Date(u.last_at||0).getTime(),limit:u=>Number(u.month_sentences)}[s];
+  rows.sort((a,b)=>key(b)-key(a));
+  $('#truCount').textContent=`(${num(rows.length)} من ${num(truData.length)})`;
+  const cell=(n,nano,calls,cap)=>`<b>${num(n)}</b>${cap?` / ${num(cap)}`:''} جملة<br><small class="dim">${num(calls)} طلب · <span class="en">${usd(nano,4)}</span></small>`;
+  $('#truRows').innerHTML=rows.map(u=>{
+    const gender=u.gender==='male'?'ذكر':u.gender==='female'?'أنثى':'';
+    const full=u.cap&&Number(u.month_sentences)>=Number(u.cap);
+    const st=u.code?(u.key_status==='suspended'?'موقوف':u.key_status==='new'?'جديد':(u.expires_at&&new Date(u.expires_at)<new Date()?'منتهٍ':'مفعّل')):'';
+    return `<tr style="cursor:pointer" onclick="truToggle(this,'${esc(u.device_id)}')">
+      <td><b>${esc(u.full_name)||'<span class="dim">بدون اسم</span>'}</b>${u.is_guest?' <small class="dim">(زائر)</small>':''}<br><small class="dim">${[u.age?num(u.age)+' سنة':'',gender,u.country?esc(u.country):''].filter(Boolean).join(' · ')||'—'}</small>${u.joined_at?`<br><small class="dim">سجّل ${fmtDate(u.joined_at)}</small>`:''}</td>
+      <td class="en" style="font-size:13px">${esc(u.email)||'—'}<br>${esc(u.phone)||''}</td>
+      <td>${u.code?`<span class="code" onclick="event.stopPropagation();copy('${esc(u.code)}')">${esc(u.code)}</span> <small class="dim">${st}</small><br><small class="dim">ينتهي ${fmtDate(u.expires_at)}</small>`:'<span class="dim">—</span>'}<br><small class="dim">${esc(u.device_name)||esc(String(u.device_id).slice(0,14))}</small>${u.note?`<br><small class="dim">${esc(u.note)}</small>`:''}</td>
+      <td>${cell(u.today_sentences,u.today_nano,u.today_calls)}</td>
+      <td>${cell(u.month_sentences,u.month_nano,u.month_calls,u.cap)}${full?' ⛔':''}</td>
+      <td>${cell(u.total_sentences,u.total_nano,u.total_calls)}<br><small class="dim">${num(u.days_used)} يوم استخدام · من ${fmtDate(u.first_day)}</small></td>
+      <td>${fmtTime(u.last_at)}</td></tr>`+(truOpen===u.device_id?`<tr class="truDays"><td colspan="7" id="truDays">${truDaysHtml||'…'}</td></tr>`:'');
+  }).join('')||'<tr><td colspan="7" class="empty">لا يوجد مستخدمون للترجمة بعد</td></tr>';
+  if(truOpen&&$('#truDays')) truLoadDays(truOpen);
+}
+function truToggle(tr,dev){ truOpen=truOpen===dev?null:dev; truDaysHtml=''; renderTrUsers(); }
+async function truLoadDays(dev){
+  const {data,error}=await db.rpc('admin_tr_user_days',{p_device:dev}); const box=$('#truDays'); if(!box||truOpen!==dev) return;
+  if(error) return box.textContent=error.message;
+  const d=data||[];
+  box.innerHTML=truDaysHtml=d.length?`<div style="max-height:320px;overflow:auto"><table style="min-width:0;width:100%"><thead><tr><th>اليوم</th><th>الجمل</th><th>الطلبات</th><th>التكلفة</th></tr></thead><tbody>${d.map(x=>`<tr><td>${new Date(x.day).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</td><td>${num(x.sentences)}</td><td>${num(x.calls)}</td><td class="en">${usd(x.nano,5)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لا يوجد استخدام في آخر 90 يومًا</div>';
+}
+$('#truQ').oninput=debounce(renderTrUsers); $('#truSort').onchange=renderTrUsers;
 $('#apiCreditSave').onclick=async()=>{
   const v=+$('#apiCredit').value; if(!(v>=0)) return toast('اكتب الرصيد بالدولار');
   if(!confirm(`ضبط الرصيد على $${v} وبدء العدّ من الآن؟`)) return;
