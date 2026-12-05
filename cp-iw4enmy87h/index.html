@@ -792,7 +792,7 @@ const LVLS=['A1','A2','B1','B2','C1','C2'];
 function levelCell(u){
   const lv=LVLS.includes(u.placed_level)?u.placed_level:null, cur=LVLS.includes(u.current_level)?u.current_level:null;
   if(!lv&&!cur) return '<span class="muted">—</span>';
-  const sc=u.placement_scores&&typeof u.placement_scores==='object'?LVLS.filter(l=>l in u.placement_scores).map(l=>`${l}: ${Number(u.placement_scores[l])}/8`).join(' · '):'';
+  const sc=u.placement_scores&&typeof u.placement_scores==='object'?LVLS.filter(l=>l in u.placement_scores).map(l=>`${l}: ${Number(u.placement_scores[l])}/${Number(u.placement_scores._of)||8}`).join(' · '):'';
   let h='';
   if(lv) h+=`<span class="pill lvpill en" title="${esc('نتيجة اختبار تحديد المستوى'+(u.placed_at?' · '+fmtDate(u.placed_at):'')+(sc?' — '+sc:''))}">${lv}</span><div class="muted" style="font-size:11px">اختبار ${u.placed_at?fmtDate(u.placed_at):''}</div>`;
   else h+='<div class="muted" style="font-size:11px">لم يختبر</div>';
