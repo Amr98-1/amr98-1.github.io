@@ -1026,21 +1026,19 @@ async function loadFeatures(){
       </div>
       <p style="color:${on?'var(--ok)':'var(--t3)'};font-weight:700;margin:12px 0 6px">${status}</p>
       <p style="color:var(--t2);font-size:13px;line-height:1.8;margin:0 0 12px">${f.desc}</p>
-      <label class="field">من يرى هذا القسم؟
-        <select onchange="setFeatureMode('${f.key}',this.value)">
-          <option value="all" ${only?'':'selected'}>كل أصحاب المفاتيح</option>
-          <option value="keys" ${only?'selected':''}>مفاتيح محددة فقط</option>
-        </select></label>
-      ${only?`<div style="margin:10px 0 14px">
+      <div style="background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px">
+        <div style="font-weight:700;margin-bottom:4px">🔑 أكواد الأشخاص الذين يظهر لهم القسم</div>
+        <div class="dim" style="font-size:12.5px;margin-bottom:10px">${only?'يظهر القسم لأصحاب هذه الأكواد فقط.':'الآن يظهر لكل أصحاب المفاتيح. عند إضافة أول كود سيظهر لصاحبه فقط.'}</div>
         <div class="row" style="gap:8px">
-          <input id="fk-${f.key}" placeholder="اكتب كود المفتاح، مثل SIX-XXXX-XXXX-XXXX" style="flex:1;direction:ltr;text-align:left" onkeydown="if(event.key==='Enter')addFeatureKey('${f.key}')">
-          <button class="btn sm" onclick="addFeatureKey('${f.key}')">إضافة</button>
+          <input id="fk-${f.key}" placeholder="SIX-XXXX-XXXX-XXXX" style="flex:1;direction:ltr;text-align:left" onkeydown="if(event.key==='Enter')addFeatureKey('${f.key}',${only})">
+          <button class="btn sm" onclick="addFeatureKey('${f.key}',${only})">إضافة الكود</button>
         </div>
-        ${chosen.length?chosen.map(k=>`<div class="row" style="justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)">
+        ${only?(chosen.length?chosen.map(k=>`<div class="row" style="justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);margin-top:8px">
           <div><span class="en">${esc(k.code)}</span>${k.note?` <span class="dim">· ${esc(k.note)}</span>`:''}${k.status!=='active'?` <span class="dim">(${k.status==='new'?'لم يُفعَّل بعد':'موقوف'})</span>`:''}</div>
           <button class="btn ghost sm red" onclick="removeFeatureKey('${f.key}','${k.id}')">إزالة</button></div>`).join('')
-          :'<p class="dim" style="margin:10px 0 0">لم تضف أي مفتاح بعد، فلا يرى القسم أحد.</p>'}
-      </div>`:''}
+          :'<p class="dim" style="margin:10px 0 0">لا يوجد أي كود، فلا يرى القسم أحد.</p>')
+          +`<button class="btn ghost sm" style="margin-top:10px" onclick="setFeatureMode('${f.key}','all')">إظهار القسم لكل أصحاب المفاتيح</button>`:''}
+      </div>
       <div style="color:var(--t2);font-size:12.5px">${f.table==='stories'?'عدد القصص':'عدد الجمل'} في كل مستوى (المجموع ${num(rows.length)}):</div>
       <div style="margin-top:6px">${lv}</div>
     </div>`;}).join('');
@@ -1056,12 +1054,13 @@ async function setFeatureMode(key,mode){
   toast(error?error.message:(mode==='keys'?'الآن يظهر للمفاتيح التي تضيفها فقط':'الآن يظهر لكل أصحاب المفاتيح'));
   loadFeatures();
 }
-async function addFeatureKey(key){
+async function addFeatureKey(key,only){
   const inp=$('#fk-'+key); const code=(inp?.value||'').trim().toUpperCase(); if(!code) return toast('اكتب كود المفتاح أولًا');
   const {data,error}=await db.from('license_keys').update({['f_'+key.replace('feature_','')]:true}).eq('code',code).select('id');
   if(error) return toast(error.message);
   if(!data||!data.length) return toast('لا يوجد مفتاح بهذا الكود');
-  toast('أُضيف المفتاح ✅ يظهر القسم لصاحبه خلال ثوانٍ'); loadFeatures();
+  if(!only) await db.from('app_settings').upsert([{key:key+'_mode',value:'keys'}]);
+  toast('أُضيف الكود ✅ يظهر القسم لصاحبه خلال ثوانٍ'+(only?'':' (ولم يعد يظهر لغيره)')); loadFeatures();
 }
 async function removeFeatureKey(key,id){
   if(!confirm('إزالة هذا المفتاح؟ سيختفي القسم من تطبيق صاحبه خلال ثوانٍ.')) return;
