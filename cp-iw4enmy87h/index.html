@@ -1005,23 +1005,42 @@ const FEATURES=[
   {key:'feature_tpractice',table:'tpractice',icon:'✍️',name:'ترجم الجمل',desc:'جمل عربية (فصحى أو مصري حسب اختيار المتعلم) يترجمها إلى الإنجليزية في محادثة، ويصحّحها التطبيق فورًا.'},
 ];
 async function loadFeatures(){
-  const keys=FEATURES.map(f=>f.key);
-  const [{data,error},...counts]=await Promise.all([
+  const keys=FEATURES.flatMap(f=>[f.key,f.key+'_mode']);
+  const col=f=>'f_'+f.key.replace('feature_','');
+  const [{data,error},...rest]=await Promise.all([
     db.from('app_settings').select('*').in('key',keys),
-    ...FEATURES.map(f=>db.from(f.table).select('level'))]);
+    ...FEATURES.map(f=>db.from(f.table).select('level')),
+    ...FEATURES.map(f=>db.from('license_keys').select('id,code,status,note').eq(col(f),true).order('code'))]);
   if(error) return toast(error.message);
   const m=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
   $('#featCards').innerHTML=FEATURES.map((f,i)=>{
-    const on=m[f.key]===true;
-    const rows=counts[i].data||[]; const per={}; rows.forEach(r=>per[r.level]=(per[r.level]||0)+1);
+    const on=m[f.key]===true, only=m[f.key+'_mode']==='keys';
+    const rows=rest[i].data||[]; const per={}; rows.forEach(r=>per[r.level]=(per[r.level]||0)+1);
+    const chosen=rest[FEATURES.length+i].data||[];
     const lv=['A1','A2','B1','B2','C1','C2'].map(l=>`<span class="pill" style="margin:2px"><span class="en">${l}</span> ${num(per[l]||0)}</span>`).join('');
+    const status=!on?'○ متوقف: لا يظهر لأي أحد':only?`● يعمل لـ ${num(chosen.length)} ${chosen.length===1?'مفتاح محدد':'مفاتيح محددة'} فقط`:'● يعمل الآن لكل أصحاب المفاتيح';
     return `<div class="card">
       <div class="row" style="justify-content:space-between;align-items:center;gap:14px">
         <h3 style="margin:0">${f.icon} ${f.name}</h3>
         <button class="fsw ${on?'on':''}" id="fsw-${f.key}" onclick="setFeature('${f.key}',${!on})" title="${on?'إيقاف':'تشغيل'}"></button>
       </div>
-      <p style="color:${on?'var(--ok)':'var(--t3)'};font-weight:700;margin:12px 0 6px">${on?'● يعمل الآن عند كل المستخدمين':'○ متوقف: لا يظهر في التطبيق'}</p>
+      <p style="color:${on?'var(--ok)':'var(--t3)'};font-weight:700;margin:12px 0 6px">${status}</p>
       <p style="color:var(--t2);font-size:13px;line-height:1.8;margin:0 0 12px">${f.desc}</p>
+      <label class="field">من يرى هذا القسم؟
+        <select onchange="setFeatureMode('${f.key}',this.value)">
+          <option value="all" ${only?'':'selected'}>كل أصحاب المفاتيح</option>
+          <option value="keys" ${only?'selected':''}>مفاتيح محددة فقط</option>
+        </select></label>
+      ${only?`<div style="margin:10px 0 14px">
+        <div class="row" style="gap:8px">
+          <input id="fk-${f.key}" placeholder="اكتب كود المفتاح، مثل SIX-XXXX-XXXX-XXXX" style="flex:1;direction:ltr;text-align:left" onkeydown="if(event.key==='Enter')addFeatureKey('${f.key}')">
+          <button class="btn sm" onclick="addFeatureKey('${f.key}')">إضافة</button>
+        </div>
+        ${chosen.length?chosen.map(k=>`<div class="row" style="justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)">
+          <div><span class="en">${esc(k.code)}</span>${k.note?` <span class="dim">· ${esc(k.note)}</span>`:''}${k.status!=='active'?` <span class="dim">(${k.status==='new'?'لم يُفعَّل بعد':'موقوف'})</span>`:''}</div>
+          <button class="btn ghost sm red" onclick="removeFeatureKey('${f.key}','${k.id}')">إزالة</button></div>`).join('')
+          :'<p class="dim" style="margin:10px 0 0">لم تضف أي مفتاح بعد، فلا يرى القسم أحد.</p>'}
+      </div>`:''}
       <div style="color:var(--t2);font-size:12.5px">${f.table==='stories'?'عدد القصص':'عدد الجمل'} في كل مستوى (المجموع ${num(rows.length)}):</div>
       <div style="margin-top:6px">${lv}</div>
     </div>`;}).join('');
@@ -1031,6 +1050,23 @@ async function setFeature(key,on){
   const {error}=await db.from('app_settings').upsert([{key,value:on}]);
   toast(error?error.message:(on?'تم التشغيل ✅ يظهر الآن في التطبيق':'تم الإيقاف: اختفى من التطبيق'));
   loadFeatures();
+}
+async function setFeatureMode(key,mode){
+  const {error}=await db.from('app_settings').upsert([{key:key+'_mode',value:mode}]);
+  toast(error?error.message:(mode==='keys'?'الآن يظهر للمفاتيح التي تضيفها فقط':'الآن يظهر لكل أصحاب المفاتيح'));
+  loadFeatures();
+}
+async function addFeatureKey(key){
+  const inp=$('#fk-'+key); const code=(inp?.value||'').trim().toUpperCase(); if(!code) return toast('اكتب كود المفتاح أولًا');
+  const {data,error}=await db.from('license_keys').update({['f_'+key.replace('feature_','')]:true}).eq('code',code).select('id');
+  if(error) return toast(error.message);
+  if(!data||!data.length) return toast('لا يوجد مفتاح بهذا الكود');
+  toast('أُضيف المفتاح ✅ يظهر القسم لصاحبه خلال ثوانٍ'); loadFeatures();
+}
+async function removeFeatureKey(key,id){
+  if(!confirm('إزالة هذا المفتاح؟ سيختفي القسم من تطبيق صاحبه خلال ثوانٍ.')) return;
+  const {error}=await db.from('license_keys').update({['f_'+key.replace('feature_','')]:false}).eq('id',id);
+  toast(error?error.message:'أُزيل المفتاح'); loadFeatures();
 }
 
 // ================= settings =================
