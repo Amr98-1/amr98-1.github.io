@@ -16,6 +16,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
+.fsw{position:relative;width:62px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--s3);cursor:pointer;transition:.2s;flex:none}
+.fsw::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:var(--t3);transition:.2s}
+.fsw.on{background:linear-gradient(90deg,#ffb570,#ff7a1a);border-color:transparent}
+.fsw.on::after{inset-inline-start:31px;background:#1a0a00}
+.fsw:disabled{opacity:.5;cursor:wait}
 :root{
   --bg:#0a0a0c; --s1:#141418; --s2:#1b1b21; --s3:#24242b; --line:#2a2a31;
   --t:#f1efea; --t2:#9d988f; --t3:#64605a;
@@ -223,6 +228,7 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
       <button data-tab="users"><i>👥</i>المستخدمون</button>
       <button data-tab="content"><i>📚</i>المحتوى</button>
       <button data-tab="api"><i>💳</i>الاستهلاك</button>
+      <button data-tab="features"><i>🧩</i>الإضافات</button>
       <button data-tab="settings"><i>⚙️</i>الإعدادات</button>
     </nav>
     <div class="side-foot">
@@ -388,6 +394,10 @@ tbody tr.sel{background:rgba(255,122,26,.08)}
       </div>
     </section>
 
+    <section id="features" hidden>
+      <div class="page-h"><div><h2>الإضافات</h2><p>شغّل أو أوقف كل قسم للجميع. يظهر القسم أو يختفي من التطبيق خلال ثانية، ومن كان داخله يخرج منه فورًا عند الإيقاف.</p></div><button class="btn ghost" onclick="loadFeatures()">↻ تحديث</button></div>
+      <div class="grid2" id="featCards"></div>
+    </section>
     <section id="settings" hidden>
       <div class="page-h"><div><h2>الإعدادات</h2><p>تصل التغييرات لكل المستخدمين عند فتح التطبيق.</p></div></div>
       <div class="grid2">
@@ -521,7 +531,7 @@ function show(tab){
   // A tab opened again within 20 s keeps what it already shows (no new download).
   const now=Date.now();
   if(tab==='api'||!(now-(SEEN[tab]||0)<20000)){ SEEN[tab]=now;
-    ({dash:loadDash,keys:loadKeys,users:loadUsers,content:loadContent,api:loadApi,settings:loadSettings})[tab](); }
+    ({dash:loadDash,keys:loadKeys,users:loadUsers,content:loadContent,api:loadApi,features:loadFeatures,settings:loadSettings})[tab](); }
   window.scrollTo({top:0});
 }
 
@@ -988,6 +998,40 @@ $('#apiMonthSave').onclick=async()=>{
   const v=Math.max(0,+$('#apiMonth').value||0);
   const {error}=await db.from('app_settings').upsert([{key:'translate_month_usd',value:v}]); toast(error?error.message:'حُفظ الحد ✅'); loadApi();
 };
+
+// ================= features (stories + translation practice) =================
+const FEATURES=[
+  {key:'feature_stories',table:'stories',icon:'📖',name:'الروايات',desc:'قصص إنجليزية لكل مستوى: الضغط على كلمة يعرض معناها، والضغط المطوّل مع التمرير يترجم الجزء المحدد، والاستماع يضيء كل كلمة وقت نطقها.'},
+  {key:'feature_tpractice',table:'tpractice',icon:'✍️',name:'ترجم الجمل',desc:'جمل عربية (فصحى أو مصري حسب اختيار المتعلم) يترجمها إلى الإنجليزية في محادثة، ويصحّحها التطبيق فورًا.'},
+];
+async function loadFeatures(){
+  const keys=FEATURES.map(f=>f.key);
+  const [{data,error},...counts]=await Promise.all([
+    db.from('app_settings').select('*').in('key',keys),
+    ...FEATURES.map(f=>db.from(f.table).select('level'))]);
+  if(error) return toast(error.message);
+  const m=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+  $('#featCards').innerHTML=FEATURES.map((f,i)=>{
+    const on=m[f.key]===true;
+    const rows=counts[i].data||[]; const per={}; rows.forEach(r=>per[r.level]=(per[r.level]||0)+1);
+    const lv=['A1','A2','B1','B2','C1','C2'].map(l=>`<span class="pill" style="margin:2px"><span class="en">${l}</span> ${num(per[l]||0)}</span>`).join('');
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;gap:14px">
+        <h3 style="margin:0">${f.icon} ${f.name}</h3>
+        <button class="fsw ${on?'on':''}" id="fsw-${f.key}" onclick="setFeature('${f.key}',${!on})" title="${on?'إيقاف':'تشغيل'}"></button>
+      </div>
+      <p style="color:${on?'var(--ok)':'var(--t3)'};font-weight:700;margin:12px 0 6px">${on?'● يعمل الآن عند كل المستخدمين':'○ متوقف: لا يظهر في التطبيق'}</p>
+      <p style="color:var(--t2);font-size:13px;line-height:1.8;margin:0 0 12px">${f.desc}</p>
+      <div style="color:var(--t2);font-size:12.5px">${f.table==='stories'?'عدد القصص':'عدد الجمل'} في كل مستوى (المجموع ${num(rows.length)}):</div>
+      <div style="margin-top:6px">${lv}</div>
+    </div>`;}).join('');
+}
+async function setFeature(key,on){
+  const b=$('#fsw-'+key); if(b) b.disabled=true;
+  const {error}=await db.from('app_settings').upsert([{key,value:on}]);
+  toast(error?error.message:(on?'تم التشغيل ✅ يظهر الآن في التطبيق':'تم الإيقاف: اختفى من التطبيق'));
+  loadFeatures();
+}
 
 // ================= settings =================
 async function loadSettings(){
