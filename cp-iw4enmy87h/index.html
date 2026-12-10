@@ -1003,21 +1003,24 @@ $('#apiMonthSave').onclick=async()=>{
 const FEATURES=[
   {key:'feature_stories',table:'stories',icon:'📖',name:'الروايات',desc:'قصص إنجليزية لكل مستوى: الضغط على كلمة يعرض معناها، والضغط المطوّل مع التمرير يترجم الجزء المحدد، والاستماع يضيء كل كلمة وقت نطقها.'},
   {key:'feature_tpractice',table:'tpractice',icon:'✍️',name:'ترجم الجمل',desc:'جمل عربية (فصحى أو مصري حسب اختيار المتعلم) يترجمها إلى الإنجليزية في محادثة، ويصحّحها التطبيق فورًا.'},
+  {key:'feature_interview',table:'interview',by:'grp',icon:'💼',name:'تدريب المقابلات',desc:'60 سؤالًا من أشهر أسئلة مقابلات العمل في 6 مجموعات، لكل سؤال: ماذا يريد المقابِل أن يسمع، وإجابة بسيطة وأخرى قوية، وجمل تفيده، وما يجب تجنّبه. يجاوب المتعلم بصوته أو بالكتابة فيحصل على درجة من 10 وتصحيح ونسخة أقوى من إجابته (كل تصحيح يُحسب واحدًا من حدّ الترجمة الشهري).'},
 ];
+const GROUPS={about:'عرّف نفسك',strengths:'القوة والضعف',job:'الشركة والوظيفة',situations:'مواقف وخبرات',tricky:'أسئلة صعبة',end:'المرتب والختام'};
 async function loadFeatures(){
   const keys=FEATURES.flatMap(f=>[f.key,f.key+'_mode']);
   const col=f=>'f_'+f.key.replace('feature_','');
   const [{data,error},...rest]=await Promise.all([
     db.from('app_settings').select('*').in('key',keys),
-    ...FEATURES.map(f=>db.from(f.table).select('level')),
+    ...FEATURES.map(f=>db.from(f.table).select(f.by||'level')),
     ...FEATURES.map(f=>db.from('license_keys').select('id,code,status,note').eq(col(f),true).order('code'))]);
   if(error) return toast(error.message);
   const m=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
   $('#featCards').innerHTML=FEATURES.map((f,i)=>{
     const on=m[f.key]===true, only=m[f.key+'_mode']==='keys';
-    const rows=rest[i].data||[]; const per={}; rows.forEach(r=>per[r.level]=(per[r.level]||0)+1);
+    const rows=rest[i].data||[]; const per={}; rows.forEach(r=>{const k=r[f.by||'level'];per[k]=(per[k]||0)+1;});
     const chosen=rest[FEATURES.length+i].data||[];
-    const lv=['A1','A2','B1','B2','C1','C2'].map(l=>`<span class="pill" style="margin:2px"><span class="en">${l}</span> ${num(per[l]||0)}</span>`).join('');
+    const lv=f.by?Object.keys(GROUPS).map(g=>`<span class="pill" style="margin:2px">${GROUPS[g]} ${num(per[g]||0)}</span>`).join('')
+      :['A1','A2','B1','B2','C1','C2'].map(l=>`<span class="pill" style="margin:2px"><span class="en">${l}</span> ${num(per[l]||0)}</span>`).join('');
     const status=!on?'○ متوقف: لا يظهر لأي أحد':only?`● يعمل لـ ${num(chosen.length)} ${chosen.length===1?'مفتاح محدد':'مفاتيح محددة'} فقط`:'● يعمل الآن لكل أصحاب المفاتيح';
     return `<div class="card">
       <div class="row" style="justify-content:space-between;align-items:center;gap:14px">
@@ -1039,7 +1042,7 @@ async function loadFeatures(){
           :'<p class="dim" style="margin:10px 0 0">لا يوجد أي كود، فلا يرى القسم أحد.</p>')
           +`<button class="btn ghost sm" style="margin-top:10px" onclick="setFeatureMode('${f.key}','all')">إظهار القسم لكل أصحاب المفاتيح</button>`:''}
       </div>
-      <div style="color:var(--t2);font-size:12.5px">${f.table==='stories'?'عدد القصص':'عدد الجمل'} في كل مستوى (المجموع ${num(rows.length)}):</div>
+      <div style="color:var(--t2);font-size:12.5px">${f.by?'عدد الأسئلة في كل مجموعة':(f.table==='stories'?'عدد القصص':'عدد الجمل')+' في كل مستوى'} (المجموع ${num(rows.length)}):</div>
       <div style="margin-top:6px">${lv}</div>
     </div>`;}).join('');
 }
