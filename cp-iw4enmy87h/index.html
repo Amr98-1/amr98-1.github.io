@@ -937,7 +937,7 @@ async function loadApi(){
   if(CH.chApi&&CH.chApi.canvas&&CH.chApi.canvas.isConnected){ CH.chApi.data.datasets[0].data=vals; CH.chApi.update('none'); }
   else chart('chApi',{type:'bar',data:{labels:span.map(d=>new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})),datasets:[{label:'$',data:vals,backgroundColor:'#ff7a1a',borderRadius:6}]},
     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true}}}});
-  const kname={translate:'ترجمة',explain:'شرح الجملة'};
+  const kname={translate:'ترجمة',explain:'شرح الجملة',grade:'تصحيح ترجم الجمل',interview:'تصحيح المقابلات',ask:'اسألني (أسئلة عن الجمل)',assistant:'المساعد Six'};
   $('#apiKinds').innerHTML=(a.kinds||[]).map(k=>`<tr><td>${kname[k.kind]||esc(k.kind)} <small class="dim en">${esc(k.model)}</small></td><td>${num(k.calls)}</td><td>${num(k.in_tok)}</td><td>${num(k.out_tok)}</td><td class="en">${usd(k.nano,5)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد طلبات بعد</td></tr>';
   const sc=Number(a.monthly_sentences||0);
   $('#apiPhones').innerHTML=(a.phones||[]).map(p=>`<tr><td>${esc(p.who||p.device_id)}</td><td>${num(p.month_sentences)} / ${num(sc)}${sc&&Number(p.month_sentences)>=sc?' ⛔':''}</td><td>${num(p.sentences)}</td><td class="en">${usd(p.nano,5)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا يوجد استخدام بعد</td></tr>';
