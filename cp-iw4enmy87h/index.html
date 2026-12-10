@@ -937,7 +937,7 @@ async function loadApi(){
   if(CH.chApi&&CH.chApi.canvas&&CH.chApi.canvas.isConnected){ CH.chApi.data.datasets[0].data=vals; CH.chApi.update('none'); }
   else chart('chApi',{type:'bar',data:{labels:span.map(d=>new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})),datasets:[{label:'$',data:vals,backgroundColor:'#ff7a1a',borderRadius:6}]},
     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true}}}});
-  const kname={translate:'ترجمة',explain:'شرح الجملة',grade:'تصحيح ترجم الجمل',interview:'تصحيح المقابلات',ask:'اسألني (أسئلة عن الجمل)',assistant:'المساعد Six'};
+  const kname={translate:'ترجمة',explain:'شرح الجملة',grade:'تصحيح ترجم الجمل',interview:'تصحيح المقابلات',pte:'تصحيح PTE',ask:'اسألني (أسئلة عن الجمل)',assistant:'المساعد Six'};
   $('#apiKinds').innerHTML=(a.kinds||[]).map(k=>`<tr><td>${kname[k.kind]||esc(k.kind)} <small class="dim en">${esc(k.model)}</small></td><td>${num(k.calls)}</td><td>${num(k.in_tok)}</td><td>${num(k.out_tok)}</td><td class="en">${usd(k.nano,5)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد طلبات بعد</td></tr>';
   const sc=Number(a.monthly_sentences||0);
   $('#apiPhones').innerHTML=(a.phones||[]).map(p=>`<tr><td>${esc(p.who||p.device_id)}</td><td>${num(p.month_sentences)} / ${num(sc)}${sc&&Number(p.month_sentences)>=sc?' ⛔':''}</td><td>${num(p.sentences)}</td><td class="en">${usd(p.nano,5)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا يوجد استخدام بعد</td></tr>';
@@ -1004,6 +1004,8 @@ const FEATURES=[
   {key:'feature_stories',table:'stories',icon:'📖',name:'الروايات',desc:'قصص إنجليزية لكل مستوى: الضغط على كلمة يعرض معناها، والضغط المطوّل مع التمرير يترجم الجزء المحدد، والاستماع يضيء كل كلمة وقت نطقها.'},
   {key:'feature_tpractice',table:'tpractice',icon:'✍️',name:'ترجم الجمل',desc:'جمل عربية (فصحى أو مصري حسب اختيار المتعلم) يترجمها إلى الإنجليزية في محادثة، ويصحّحها التطبيق فورًا.'},
   {key:'feature_interview',table:'interview',by:'grp',icon:'💼',name:'تدريب المقابلات',desc:'60 سؤالًا من أشهر أسئلة مقابلات العمل في 6 مجموعات، لكل سؤال: ماذا يريد المقابِل أن يسمع، وإجابة بسيطة وأخرى قوية، وجمل تفيده، وما يجب تجنّبه. يجاوب المتعلم بصوته أو بالكتابة فيحصل على درجة من 10 وتصحيح ونسخة أقوى من إجابته (كل تصحيح يُحسب واحدًا من حدّ الترجمة الشهري).'},
+  {key:'feature_pte',table:'pte',by:'task',groups:{ra:'قراءة بصوت',rs:'إعادة جملة',di:'وصف صورة',rl:'إعادة محاضرة',asq:'سؤال قصير',sgd:'تلخيص نقاش',rts:'رد على موقف',swt:'تلخيص نص',we:'مقال',rwfib:'فراغات قراءة وكتابة',mcmr:'اختيار متعدد ق',ro:'ترتيب فقرات',rfib:'فراغات قراءة',mcsr:'اختيار واحد ق',sst:'تلخيص محاضرة',mcml:'اختيار متعدد س',lfib:'فراغات استماع',hcs:'الملخص الصحيح',mcsl:'اختيار واحد س',smw:'الكلمة الناقصة',hiw:'الكلمات الخاطئة',wfd:'إملاء'},icon:'🎓',name:'تدريب PTE',desc:'كل أنواع أسئلة امتحان PTE Academic (22 نوعًا) في التحدث والكتابة والقراءة والاستماع، لكل نوع شرح وطريقة التصحيح وخطة الحل وقالب، وأسئلة بثلاثة مستويات (سهل/متوسط/صعب). الكلام والكتابة يُصحَّحان بمعايير PTE الرسمية (كل تصحيح يُحسب واحدًا من حدّ الترجمة الشهري).'},
+  {key:'feature_ptemock',table:'pte',by:'lvl',groups:{easy:'تدريب سهل',mid:'تدريب متوسط',hard:'تدريب صعب',mock:'أسئلة الامتحانات'},icon:'🏆',name:'امتحان PTE تجريبي',desc:'امتحان PTE كامل بنفس ترتيب وعدد وتوقيت الامتحان الحقيقي (حوالي ساعتين، 3 أجزاء، الصوت مرة واحدة، الميكروفون يتوقف بعد 3 ثوانٍ صمت، لا رجوع)، ثم درجة من 90 لكل مهارة وتصحيح كل إجابة مفتوحة (كل امتحان يستهلك حوالي 15 من حدّ الترجمة الشهري).'},
 ];
 const GROUPS={about:'عرّف نفسك',strengths:'القوة والضعف',job:'الشركة والوظيفة',situations:'مواقف وخبرات',tricky:'أسئلة صعبة',end:'المرتب والختام'};
 async function loadFeatures(){
@@ -1019,7 +1021,7 @@ async function loadFeatures(){
     const on=m[f.key]===true, only=m[f.key+'_mode']==='keys';
     const rows=rest[i].data||[]; const per={}; rows.forEach(r=>{const k=r[f.by||'level'];per[k]=(per[k]||0)+1;});
     const chosen=rest[FEATURES.length+i].data||[];
-    const lv=f.by?Object.keys(GROUPS).map(g=>`<span class="pill" style="margin:2px">${GROUPS[g]} ${num(per[g]||0)}</span>`).join('')
+    const G=f.groups||GROUPS; const lv=f.by?Object.keys(G).map(g=>`<span class="pill" style="margin:2px">${G[g]} ${num(per[g]||0)}</span>`).join('')
       :['A1','A2','B1','B2','C1','C2'].map(l=>`<span class="pill" style="margin:2px"><span class="en">${l}</span> ${num(per[l]||0)}</span>`).join('');
     const status=!on?'○ متوقف: لا يظهر لأي أحد':only?`● يعمل لـ ${num(chosen.length)} ${chosen.length===1?'مفتاح محدد':'مفاتيح محددة'} فقط`:'● يعمل الآن لكل أصحاب المفاتيح';
     return `<div class="card">
